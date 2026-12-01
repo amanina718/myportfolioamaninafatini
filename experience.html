@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amanina Fatini">
+<meta name="description" content="Interactive 3D Library Experience - Amanina Fatini, UiTM IMD318 project">
+<title>Experience | Amanina Fatini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --teal-deep:#06171e;
+  --teal-rich:#0c2935;
+  --teal-mid:#154354;
+  --teal-soft:#236178;
+  --sand-light:#f5ede0;
+  --sand:#dfccb0;
+  --sand-muted:#c4ab87;
+  --sand-dark:#8d7352;
+  --card-glass:rgba(10,33,42,.82);
+  --border-sand:rgba(223,204,176,.32);
+  --sand-outline:rgba(223,204,176,.52);
+  --sand-glow:
+    0 0 0 1px rgba(245,237,224,.32),
+    0 0 28px rgba(223,204,176,.22),
+    inset 0 0 18px rgba(223,204,176,.09),
+    0 26px 60px rgba(2,9,13,.68);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--sand-light);
+  font:15px/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif;
+  background-color:var(--teal-deep);
+  background-image:
+    radial-gradient(circle at 16% 12%, rgba(35,97,120,.55) 0%, transparent 46%),
+    radial-gradient(circle at 86% 26%, rgba(223,204,176,.22) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(21,67,84,.58) 0%, transparent 55%),
+    linear-gradient(160deg, #041117 0%, #0b2834 50%, #06171e 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+/* ===== MULTI-LAYERED ANIMATED 3D BACKGROUND (ANTI-PLAIN) ===== */
+#bgMotionCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.bg-perspective-floor{
+  position:fixed;left:-25%;right:-25%;bottom:-12%;height:56vh;
+  pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(223,204,176,.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223,204,176,.14) 1px, transparent 1px);
+  background-size:74px 74px;
+  transform:perspective(520px) rotateX(72deg);
+  transform-origin:center bottom;
+  mask-image:linear-gradient(to top, rgba(0,0,0,.88) 10%, transparent 88%);
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.88) 10%, transparent 88%);
+  animation:floorGlide 6s linear infinite;
+}
+@keyframes floorGlide{
+  0%{background-position:0 0}
+  100%{background-position:0 74px}
+}
+.bg-geo-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-halo{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(223,204,176,.20);
+  box-shadow:0 0 36px rgba(223,204,176,.10), inset 0 0 24px rgba(223,204,176,.06);
+}
+.bg-halo.h1{
+  width:640px;height:640px;top:-150px;right:-160px;
+  border-style:dashed;
+  animation:bgSpinSlow 42s linear infinite;
+}
+.bg-halo.h2{
+  width:520px;height:520px;bottom:6%;left:-180px;
+  animation:bgSpinReverse 34s linear infinite;
+}
+.bg-diamond{
+  position:absolute;
+  border:1px solid rgba(245,237,224,.18);
+  background:linear-gradient(135deg, rgba(223,204,176,.08), rgba(35,97,120,.08));
+  backdrop-filter:blur(2px);
+}
+.bg-diamond.d1{
+  width:170px;height:170px;top:24%;left:3%;
+  border-radius:28px;
+  animation:floatRotate1 14s ease-in-out infinite alternate;
+}
+.bg-diamond.d2{
+  width:140px;height:140px;top:64%;right:3%;
+  border-radius:50%;
+  border-style:dotted;
+  animation:floatRotate2 12s ease-in-out infinite alternate;
+}
+.ambient-orb{
+  position:fixed;border-radius:50%;filter:blur(95px);
+  pointer-events:none;z-index:0;opacity:.52;
+  animation:orbDrift 14s ease-in-out infinite alternate;
+}
+.orb-1{
+  width:520px;height:520px;top:-120px;left:-100px;
+  background:radial-gradient(circle, rgba(35,97,120,.88), transparent 70%);
+}
+.orb-2{
+  width:460px;height:460px;bottom:-100px;right:-80px;
+  background:radial-gradient(circle, rgba(223,204,176,.42), transparent 70%);
+  animation-delay:-7s;
+}
+.orb-3{
+  width:380px;height:380px;top:40%;left:44%;
+  background:radial-gradient(circle, rgba(21,67,84,.62), transparent 70%);
+  animation-duration:18s;
+}
+
+@keyframes bgSpinSlow{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.06)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+@keyframes bgSpinReverse{
+  0%{transform:rotate(360deg) scale(1.04)}
+  50%{transform:rotate(180deg) scale(.96)}
+  100%{transform:rotate(0deg) scale(1.04)}
+}
+@keyframes floatRotate1{
+  0%{transform:translate3d(0,0,0) rotate(12deg)}
+  100%{transform:translate3d(34px,-42px,0) rotate(58deg)}
+}
+@keyframes floatRotate2{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-38px,-36px,0) scale(1.22)}
+}
+@keyframes orbDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(56px,42px,0) scale(1.14)}
+}
+@keyframes navDrop3D{
+  0%{opacity:0;transform:translate3d(0,-34px,0) rotateX(-16deg) scale(.96)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+@keyframes stageRise3D{
+  0%{opacity:0;transform:perspective(1400px) translate3d(0,40px,-50px) rotateX(6deg) scale(.97)}
+  100%{opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+@keyframes stageAura{
+  0%{transform:translate(-50%,-50%) scale(.96);opacity:.65}
+  100%{transform:translate(-50%,-50%) scale(1.08);opacity:1}
+}
+
+.app{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  max-width:1220px;
+  margin:0 auto;
+  padding:22px 24px 36px;
+}
+
+/* ===== EXCLUSIVE TOP NAVIGATION BAR ===== */
+.top-nav-wrap{
+  position:sticky;
+  top:16px;
+  z-index:90;
+  animation:navDrop3D .85s cubic-bezier(.22,1,.36,1) both;
+}
+.top-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 22px;
+  border-radius:999px;
+  background:rgba(7,25,32,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:var(--sand-light);
+}
+.brand-badge{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:italic 700 1.05rem "Cormorant Garamond",Georgia,serif;
+  color:var(--teal-deep);
+  background:linear-gradient(145deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 0 14px rgba(223,204,176,.5);
+}
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+}
+.brand-text strong{
+  font:700 .95rem "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.12em;
+  color:var(--sand-light);
+}
+.brand-text small{
+  font-size:.6rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sand-muted);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.nav-links a.nav{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 15px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--sand);
+  border:1px solid transparent;
+  transition:all .28s ease;
+}
+.nav-links a.nav .num{
+  font-size:.62rem;
+  opacity:.62;
+  font-weight:500;
+}
+.nav-links a.nav:hover{
+  color:var(--sand-light);
+  background:rgba(223,204,176,.14);
+  border-color:var(--sand-outline);
+  box-shadow:0 0 14px rgba(223,204,176,.24);
+}
+.nav-links a.nav.on{
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--teal-deep);
+  font-weight:700;
+  border-color:rgba(255,255,255,.85);
+  box-shadow:0 0 20px rgba(223,204,176,.55);
+}
+.nav-links a.nav.on .num{
+  opacity:.85;
+  color:var(--teal-deep);
+}
+
+/* ===== 3D DEEP TEAL & MUTED SAND LIBRARY STAGE ===== */
+.library-stage{
+  position:relative;
+  min-height:670px;
+  border-radius:30px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(39,96,115,.58) 0%, rgba(11,36,46,.88) 56%, rgba(6,21,28,.95) 100%);
+  backdrop-filter:blur(12px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:28px 32px 0;
+  perspective:1600px;
+  animation:stageRise3D .95s cubic-bezier(.22,1,.36,1) .08s both;
+}
+/* Architectural vertical pillars & subtle grid */
+.library-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(223,204,176,.16) 0%, transparent 60%),
+    linear-gradient(90deg, rgba(223,204,176,.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(223,204,176,.03) 1px, transparent 1px);
+  background-size:100% 100%, 88px 100%, 100% 88px;
+  pointer-events:none;
+}
+/* Soft rotating radial halo behind the books */
+.library-stage::after{
+  content:"";
+  position:absolute;
+  top:46%;
+  left:50%;
+  width:560px;
+  height:560px;
+  border-radius:50%;
+  border:1px dashed rgba(223,204,176,.18);
+  background:radial-gradient(circle, rgba(223,204,176,.09) 0%, transparent 68%);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:stageAura 7s ease-in-out infinite alternate;
+}
+
+/* ===== SUB-HEADER EDITION TAG ===== */
+.lib-topbar{
+  position:relative;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lib-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:6px 18px;
+  border-radius:999px;
+  background:rgba(7,25,32,.82);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--sand-outline);
+  box-shadow:0 0 18px rgba(223,204,176,.22);
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--sand-light);
+}
+.lib-pill .dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--sand-light);
+  box-shadow:0 0 8px #fff;
+}
+
+/* ===== 2. ARCHED SERIF LIBRARY TITLE ===== */
+.arch-header{
+  position:relative;
+  z-index:10;
+  text-align:center;
+  margin-top:6px;
+  user-select:none;
+}
+.arch-svg{
+  width:min(600px,95%);
+  height:118px;
+  overflow:visible;
+}
+.arch-svg text{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  fill:var(--sand-light);
+  letter-spacing:.03em;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));
+}
+.arch-sub{
+  margin-top:-16px;
+  font-size:.74rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sand);
+  font-weight:600;
+}
+
+/* ===== 3. 3D BOOKSHELF & ENTRANCE ANIMATION ===== */
+.shelf-zone{
+  position:relative;
+  z-index:20;
+  flex:1;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:20px 14px 0;
+  transform-style:preserve-3d;
+}
+.books-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:20px;
+  padding-bottom:16px;
+  transform-style:preserve-3d;
+  flex-wrap:wrap;
+}
+
+@keyframes enterFromLeft{
+  0%{
+    opacity:0;
+    transform:translateX(-420px) translateZ(-60px) rotateY(40deg);
+  }
+  70%{
+    opacity:1;
+    transform:translateX(12px) translateZ(0) rotateY(var(--rest-rot));
+  }
+  100%{
+    opacity:1;
+    transform:translateX(0) translateZ(0) rotateY(var(--rest-rot));
+  }
+}
+
+.book-unit{
+  --rest-rot:28deg;
+  --w:170px;
+  --h:252px;
+  --d:38px;
+  --cover-bg:#0f2f3c;
+  --cover-fg:#efe6d8;
+  --spine-bg:#091e26;
+  --accent:#d8c6ac;
+  --border-line:rgba(216,198,172,.28);
+
+  position:relative;
+  width:var(--w);
+  height:var(--h);
+  transform-style:preserve-3d;
+  transform:rotateY(var(--rest-rot));
+  cursor:pointer;
+  transition:transform .55s cubic-bezier(.22,.61,.36,1),filter .3s ease;
+  animation:enterFromLeft .95s cubic-bezier(.22,.61,.36,1) backwards;
+  animation-delay:var(--delay,0s);
+}
+.book-unit:hover,
+.book-unit:focus-visible{
+  transform:translateY(-16px) translateZ(52px) rotateY(0deg) scale(1.05);
+  z-index:35;
+  outline:none;
+}
+
+.book-front{
+  position:absolute;
+  inset:0;
+  background:var(--cover-bg);
+  color:var(--cover-fg);
+  border-radius:3px 10px 10px 3px;
+  padding:22px 16px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+  box-shadow:
+    inset 4px 0 10px rgba(255,255,255,.14),
+    inset -2px 0 8px rgba(0,0,0,.32),
+    14px 18px 32px rgba(2,10,14,.58);
+  backface-visibility:hidden;
+  border:1.5px solid var(--border-line);
+}
+.book-front::before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid var(--border-line);
+  border-radius:2px 7px 7px 2px;
+  pointer-events:none;
+}
+.book-front .bk-kicker{
+  font-size:.56rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.78;
+  font-weight:600;
+}
+.book-front h3{
+  font:700 1.32rem/1.15 "Cormorant Garamond",Georgia,serif;
+  color:var(--accent);
+  margin:8px 0;
+}
+.book-front .bk-year{
+  font-size:.6rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding-top:8px;
+  border-top:1px solid var(--border-line);
+  opacity:.85;
+  font-weight:600;
+}
+
+.book-spine{
+  position:absolute;
+  top:0;
+  left:0;
+  width:var(--d);
+  height:100%;
+  background:var(--spine-bg);
+  color:var(--cover-fg);
+  transform-origin:left center;
+  transform:rotateY(-90deg) translateX(calc(var(--d) * -1));
+  border-radius:4px 0 0 4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 4px;
+  box-shadow:inset 0 0 14px rgba(0,0,0,.45);
+}
+.book-spine span{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  font-size:.64rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  white-space:nowrap;
+}
+
+.book-pages-edge{
+  position:absolute;
+  top:4px;
+  right:0;
+  width:calc(var(--d) - 6px);
+  height:calc(100% - 8px);
+  background:repeating-linear-gradient(
+    to right,
+    #efe6d8 0px,
+    #efe6d8 2px,
+    #cbb799 2px,
+    #cbb799 4px
+  );
+  transform-origin:right center;
+  transform:rotateY(90deg);
+  border-radius:0 3px 3px 0;
+}
+
+/* ===== CURATED DARK DEEP TEAL & MUTED SAND BOOK COVERS ===== */
+.bk-1{
+  --rest-rot:32deg;
+  --delay:.05s;
+  --cover-bg:linear-gradient(155deg,#133b4a 0%,#091f28 100%);
+  --cover-fg:#efe6d8;
+  --spine-bg:#06161d;
+  --accent:#e2cfb2;
+  --border-line:rgba(226,207,178,.36);
+}
+.bk-2{
+  --rest-rot:22deg;
+  --delay:.16s;
+  --cover-bg:linear-gradient(155deg,#e3d4be 0%,#c7b192 100%);
+  --cover-fg:#0b2631;
+  --spine-bg:#b19978;
+  --accent:#081c24;
+  --border-line:rgba(8,28,36,.24);
+}
+.bk-3{
+  --rest-rot:12deg;
+  --delay:.27s;
+  --cover-bg:linear-gradient(155deg,#1d5061 0%,#0d2b36 100%);
+  --cover-fg:#f4ece0;
+  --spine-bg:#091f28;
+  --accent:#ebd8bc;
+  --border-line:rgba(235,216,188,.4);
+}
+.bk-4{
+  --rest-rot:0deg;
+  --delay:.38s;
+  --cover-bg:linear-gradient(155deg,#f5ede0 0%,#dfd0b8 100%);
+  --cover-fg:#0d2b36;
+  --spine-bg:#c6b295;
+  --accent:#092029;
+  --border-line:rgba(13,43,54,.24);
+}
+.bk-5{
+  --rest-rot:-24deg;
+  --delay:.49s;
+  --cover-bg:linear-gradient(155deg,#164150 0%,#0a222b 100%);
+  --cover-fg:#efe6d8;
+  --spine-bg:#07171e;
+  --accent:#dec9aa;
+  --border-line:rgba(222,201,170,.34);
+}
+
+/* ===== MUTED SAND & DEEP TEAL ARCHITECTURAL SHELF ===== */
+.wood-shelf{
+  position:relative;
+  z-index:15;
+  height:92px;
+  margin:0 -32px;
+  background:linear-gradient(
+    180deg,
+    #e8dac4 0%,
+    #cbb799 16%,
+    #123542 20%,
+    #081c24 100%
+  );
+  border-top:1.5px solid #f5ede0;
+  box-shadow:
+    0 -14px 34px rgba(3,12,16,.55),
+    inset 0 2px 6px rgba(255,255,255,.45);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 36px 0;
+  color:var(--sand-light);
+}
+.shelf-hint{
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.04em;
+  color:var(--sand);
+}
+.next-study-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  border:1.5px solid #fff;
+  box-shadow:0 0 20px rgba(223,204,176,.45), 0 8px 20px rgba(0,0,0,.35);
+  color:var(--teal-deep);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  transition:.25s;
+}
+.next-study-pill:hover{
+  transform:translateY(-2px);
+  background:#fff;
+  box-shadow:0 0 28px rgba(245,237,224,.72);
+}
+
+/* ===== 4. OPEN BOOK SPREAD WITH 3D PAGE-FLIP ANIMATION ===== */
+.book-modal{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  background:rgba(5,17,22,.84);
+  backdrop-filter:blur(12px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .35s ease,visibility .35s ease;
+  perspective:2200px;
+}
+.book-modal.open{
+  opacity:1;
+  visibility:visible;
+}
+
+.open-spread{
+  position:relative;
+  width:min(860px,96vw);
+  min-height:480px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-radius:16px;
+  background:#f8f3eb;
+  box-shadow:
+    0 34px 80px rgba(0,0,0,.7),
+    0 0 0 9px var(--modal-cover,#133b4a);
+  transform-style:preserve-3d;
+  transform:scale(.78) rotateY(-28deg);
+  transition:transform .55s cubic-bezier(.22,.61,.36,1);
+  overflow:hidden;
+}
+.book-modal.open .open-spread{
+  transform:scale(1) rotateY(0deg);
+}
+
+.open-spread::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:38px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,rgba(8,28,36,.02) 0%,rgba(8,28,36,.14) 50%,rgba(8,28,36,.02) 100%);
+  pointer-events:none;
+  z-index:5;
+}
+
+.flip-leaf{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:50%;
+  background:linear-gradient(90deg,#e9decb 0%,#fcf9f3 25%,#f3eadb 100%);
+  box-shadow:-12px 0 28px rgba(8,28,36,.22);
+  transform-origin:left center;
+  transform:rotateY(0deg);
+  opacity:0;
+  pointer-events:none;
+  z-index:12;
+}
+.flip-leaf.turning-next{
+  animation:turnNext .55s cubic-bezier(.45,.05,.55,.95) forwards;
+}
+.flip-leaf.turning-prev{
+  animation:turnPrev .55s cubic-bezier(.45,.05,.55,.95) forwards;
+}
+@keyframes turnNext{
+  0%{opacity:1;transform:rotateY(0deg)}
+  50%{opacity:1;transform:rotateY(-90deg)}
+  100%{opacity:0;transform:rotateY(-180deg)}
+}
+@keyframes turnPrev{
+  0%{opacity:1;transform:rotateY(-180deg)}
+  50%{opacity:1;transform:rotateY(-90deg)}
+  100%{opacity:0;transform:rotateY(0deg)}
+}
+
+.page-left,.page-right{
+  padding:30px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:#0c2631;
+  position:relative;
+}
+.page-left{
+  background:linear-gradient(90deg,#efe6d8 0%,#fbf8f2 94%,#e7dbc7 100%);
+  border-right:1px solid rgba(12,38,49,.12);
+}
+.page-right{
+  background:linear-gradient(270deg,#efe6d8 0%,#fbf8f2 94%,#e7dbc7 100%);
+}
+
+.pg-top-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.pg-kicker{
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#184656;
+}
+.pg-num{
+  font-size:.72rem;
+  font-weight:700;
+  color:#0f2f3c;
+  background:rgba(24,70,86,.12);
+  padding:2px 10px;
+  border-radius:999px;
+}
+
+.page-left h2{
+  font:700 1.85rem/1.15 "Cormorant Garamond",Georgia,serif;
+  color:#081c24;
+  margin:10px 0 6px;
+}
+.pg-org{
+  font-size:.84rem;
+  font-weight:600;
+  color:#3c5863;
+}
+.page-left > div:last-child{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  margin-top:14px;
+}
+.pg-photo{
+  width:100%;
+  flex:1;
+  min-height:290px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(12,38,49,.15);
+  background:#e5dac7;
+  position:relative;
+}
+.pg-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.pg-caption{
+  margin-top:7px;
+  font-size:.74rem;
+  font-style:italic;
+  color:#4c6670;
+}
+
+.page-right h4{
+  font:700 1.32rem "Cormorant Garamond",Georgia,serif;
+  color:#081c24;
+  margin-bottom:8px;
+}
+.page-right p{
+  font-size:.86rem;
+  line-height:1.65;
+  color:#1d3944;
+}
+.pg-highlights{
+  margin-top:12px;
+  padding-left:18px;
+  font-size:.82rem;
+  color:#1d3944;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.pg-controls{
+  margin-top:18px;
+  padding-top:12px;
+  border-top:1px dashed rgba(12,38,49,.22);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.flip-btns{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.flip-btn{
+  padding:6px 13px;
+  border-radius:999px;
+  border:1px solid rgba(12,38,49,.24);
+  background:#fff;
+  color:#0f2f3c;
+  font-size:.74rem;
+  font-weight:700;
+  transition:.2s;
+}
+.flip-btn:hover:not(:disabled){
+  background:#133b4a;
+  color:#efe6d8;
+  border-color:#133b4a;
+}
+.flip-btn:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+}
+.close-book-btn{
+  padding:7px 15px;
+  border-radius:999px;
+  background:#081c24;
+  color:#efe6d8;
+  border:0;
+  font-size:.74rem;
+  font-weight:700;
+  transition:.2s;
+}
+.close-book-btn:hover{
+  background:#1d5061;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  max-width:100%;
+  text-align:center;
+  color:var(--sand);
+  font-size:.82rem;
+  padding:18px 24px;
+  background:rgba(7,25,32,.86);
+  backdrop-filter:blur(12px);
+  border:1.5px solid var(--sand-outline);
+  border-radius:22px;
+  box-shadow:var(--sand-glow);
+}
+footer b{color:var(--sand-light)}
+footer a{color:var(--sand-light);text-decoration:underline}
+footer a:hover{color:#fff}
+
+/* ===== FLOATING 3D LUXURY BACK-TO-TOP ARROW BUTTON ===== */
+#up{
+  position:fixed;
+  right:24px;
+  bottom:26px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #fff;
+  background:linear-gradient(145deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--teal-deep);
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:
+    0 0 24px rgba(223,204,176,.62),
+    0 12px 28px rgba(0,0,0,.55);
+  z-index:110;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, background .28s ease;
+}
+#up.visible{
+  display:flex;
+}
+#up:hover{
+  background:#fff;
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:
+    0 0 34px rgba(245,237,224,.88),
+    0 16px 34px rgba(0,0,0,.65);
+}
+
+@media(max-width:960px){
+  .top-nav{border-radius:22px;padding:12px 16px;flex-direction:column;align-items:stretch}
+  .brand{justify-content:center}
+  .nav-links{justify-content:center}
+  .book-unit{--w:142px;--h:216px;--d:30px}
+  .open-spread{grid-template-columns:1fr;max-height:86vh;overflow-y:auto}
+  .open-spread::after,.flip-leaf{display:none}
+}
+@media(max-width:560px){
+  .app{padding:14px 14px 28px}
+  .nav-links a.nav{padding:6px 10px;font-size:.66rem}
+  .nav-links a.nav .num{display:none}
+  .library-stage{padding:18px 14px 0;min-height:600px}
+  .book-unit{--w:128px;--h:195px;--rest-rot:0deg}
+  .wood-shelf{margin:0 -14px;padding:14px 16px 0;flex-direction:column;gap:8px;height:auto;padding-bottom:14px;text-align:center}
+  #up{right:16px;bottom:18px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- MULTI-LAYERED ANIMATED 3D BACKGROUND (DEEP TEAL & MUTED SAND) -->
+<canvas id="bgMotionCanvas" aria-hidden="true"></canvas>
+<div class="bg-perspective-floor" aria-hidden="true"></div>
+<div class="bg-geo-layer" aria-hidden="true">
+  <div class="bg-halo h1"></div>
+  <div class="bg-halo h2"></div>
+  <div class="bg-diamond d1"></div>
+  <div class="bg-diamond d2"></div>
+</div>
+<div class="ambient-orb orb-1" aria-hidden="true"></div>
+<div class="ambient-orb orb-2" aria-hidden="true"></div>
+<div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+<div class="app" id="top">
+
+  <!-- ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">AF.</span>
+        <span class="brand-text">
+          <strong>AMANINA FATINI</strong>
+          <small>Personal Folio &middot; 2026</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav" href="index.html"><span class="num">01</span>Home</a>
+        <a class="nav" href="biodata.html"><span class="num">02</span>Bio</a>
+        <a class="nav on" href="experience.html" aria-current="page"><span class="num">03</span>Exp</a>
+        <a class="nav" href="education.html"><span class="num">04</span>Edu</a>
+        <a class="nav" href="family.html"><span class="num">05</span>Family</a>
+        <a class="nav" href="gallery.html"><span class="num">06</span>Gallery</a>
+        <a class="nav" href="contact.html"><span class="num">07</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== 3D INTERACTIVE LIBRARY STAGE ===== -->
+    <section class="library-stage" aria-label="Experience Library Bookshelf">
+
+      <div class="lib-topbar">
+        <div class="lib-pill">
+          <span class="dot"></span>
+          <span>Archive Collection &middot; IMD318 UiTM</span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="arch-header">
+        <svg class="arch-svg" viewBox="0 0 600 120" aria-label="The Experience Library">
+          <defs>
+            <path id="titleCurve" d="M 45,102 Q 300,34 555,102" fill="none"/>
+          </defs>
+          <text font-size="44">
+            <textPath href="#titleCurve" startOffset="50%" text-anchor="middle">
+              <tspan font-style="italic" font-size="30">The </tspan>Experience<tspan font-style="italic" font-size="30"> Library</tspan>
+            </textPath>
+          </text>
+        </svg>
+        <p class="arch-sub">Hover a book to turn &middot; Tap to open &amp; flip pages</p>
+      </div>
+
+      <div class="shelf-zone">
+        <div class="books-row">
+
+          <!-- BOOK 1 -->
+          <button type="button" class="book-unit bk-1" data-book="0" aria-label="Open Life Experiences book">
+            <div class="book-spine"><span>Life Experiences</span></div>
+            <div class="book-pages-edge"></div>
+            <div class="book-front">
+              <span class="bk-kicker">Chapter 01</span>
+              <h3>Life Experiences</h3>
+              <span class="bk-year">Enjoying a peaceful day</span>
+            </div>
+          </button>
+
+          <!-- BOOK 2 -->
+          <button type="button" class="book-unit bk-2" data-book="1" aria-label="Open Education Experiences book">
+            <div class="book-spine"><span>Education Experiences</span></div>
+            <div class="book-pages-edge"></div>
+            <div class="book-front">
+              <span class="bk-kicker">Chapter 02</span>
+              <h3>Education Experiences</h3>
+              <span class="bk-year">Activities</span>
+            </div>
+          </button>
+
+          <!-- BOOK 3 -->
+          <button type="button" class="book-unit bk-3" data-book="2" aria-label="Open Internship Experiences book">
+            <div class="book-spine"><span>Internship Experiences</span></div>
+            <div class="book-pages-edge"></div>
+            <div class="book-front">
+              <span class="bk-kicker">Chapter 03</span>
+              <h3>Internship Experiences</h3>
+              <span class="bk-year">Gaining experience</span>
+            </div>
+          </button>
+
+          <!-- BOOK 4 -->
+          <button type="button" class="book-unit bk-4" data-book="3" aria-label="Open Part-Time Job book">
+            <div class="book-spine"><span>Part-Time Job</span></div>
+            <div class="book-pages-edge"></div>
+            <div class="book-front">
+              <span class="bk-kicker">Chapter 04</span>
+              <h3>Part-Time Job</h3>
+              <span class="bk-year">After SPM Journey</span>
+            </div>
+          </button>
+
+          <!-- BOOK 5 -->
+          <button type="button" class="book-unit bk-5" data-book="4" aria-label="Open Personal Achievements book">
+            <div class="book-spine"><span>Personal Achievements</span></div>
+            <div class="book-pages-edge"></div>
+            <div class="book-front">
+              <span class="bk-kicker">Chapter 05</span>
+              <h3>Personal Achievements</h3>
+              <span class="bk-year">Becoming more confident</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="wood-shelf">
+        <span class="shelf-hint">&#128214; Tap any book to open &middot; Use Next / Prev to flip inner pages</span>
+        <a href="education.html" class="next-study-pill">Next: Study &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <b>AMANINA FATINI</b> (2024439162). This website is my own work, created for
+      <abbr title="Introduction to Web Content Management &amp; Design">IMD318</abbr>, UiTM. I am responsible for all content.</p>
+    <p style="margin-top:4px">Created: 1 October 2026 &middot; Last updated: 29 November 2026 &middot;
+      <a href="mailto:2024439162@student.uitm.edu.my">2024439162@student.uitm.edu.my</a> &middot; <a href="#top">Back to top &uarr;</a></p>
+  </footer>
+
+</div>
+
+<!-- FLOATING 3D BACK-TO-TOP ARROW BUTTON -->
+<button id="up" aria-label="Back to top" title="Back to top">&uarr;</button>
+
+<!-- ===== OPEN BOOK SPREAD WITH FLIPPABLE INNER PAGES ===== -->
+<div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="open-spread" id="openSpread">
+    <div class="flip-leaf" id="flipLeaf" aria-hidden="true"></div>
+
+    <!-- LEFT PAGE: PHOTO + CHAPTER HEADER -->
+    <div class="page-left">
+      <div>
+        <div class="pg-top-meta">
+          <span class="pg-kicker" id="modalKicker">Chapter 01</span>
+          <span class="pg-num" id="pageIndicator">Page 1 of 2</span>
+        </div>
+        <h2 id="modalTitle">Life Experiences</h2>
+        <p class="pg-org" id="modalOrg">Moments in Life</p>
+      </div>
+
+      <div>
+        <div class="pg-photo">
+          <img id="modalImg" src="ex1.jpg" alt="Experience snapshot">
+        </div>
+        <p class="pg-caption" id="modalCaption">Page 1 &middot; The beginning of my driving journey</p>
+      </div>
+    </div>
+
+    <!-- RIGHT PAGE: DESCRIPTION + HIGHLIGHTS + PAGE FLIP / CLOSE BUTTONS -->
+    <div class="page-right">
+      <div>
+        <h4 id="modalSubhead">Learning to Drive a Manual Car</h4>
+        <p id="modalDesc">I got my driving licence at the age of 17.</p>
+        <ul class="pg-highlights" id="modalList"></ul>
+      </div>
+
+      <div class="pg-controls">
+        <div class="flip-btns">
+          <button type="button" class="flip-btn" id="prevPageBtn">&larr; Prev Page</button>
+          <button type="button" class="flip-btn" id="nextPageBtn">Next Page &rarr;</button>
+        </div>
+        <button type="button" class="close-book-btn" id="closeBookBtn">Close Book &times;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 1. LIVE ANIMATED 3D BACKGROUND (SILK WAVES + GOLDEN STARDUST + CONSTELLATIONS) =====
+(function () {
+  var canvas = document.getElementById("bgMotionCanvas");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+  var waveTime = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  for (var p = 0; p < 68; p++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.42 - 0.12,
+      pulse: Math.random() * Math.PI * 2,
+      baseA: Math.random() * 0.55 + 0.2
+    });
+  }
+
+  function renderBg() {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    waveTime += 0.012;
+
+    for (var line = 0; line < 4; line++) {
+      ctx.beginPath();
+      var baseY = h * (0.22 + line * 0.19);
+      for (var x = 0; x <= w; x += 28) {
+        var y =
+          baseY +
+          Math.sin(x * 0.0028 + waveTime + line * 1.3) * 42 +
+          Math.cos(x * 0.005 - waveTime * 0.8) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(223, 204, 176, " + (0.08 - line * 0.012) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.pulse += 0.03;
+
+      if (pt.y < -12) pt.y = h + 12;
+      if (pt.x < -12) pt.x = w + 12;
+      if (pt.x > w + 12) pt.x = -12;
+
+      var alpha = pt.baseA + Math.sin(pt.pulse) * 0.22;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 237, 224, " + Math.max(0.08, alpha).toFixed(2) + ")";
+      ctx.fill();
+
+      var dxM = pt.x - mouse.x;
+      var dyM = pt.y - mouse.y;
+      var distM = Math.sqrt(dxM * dxM + dyM * dyM);
+      if (distM < 165) {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "rgba(245, 237, 224, " + ((1 - distM / 165) * 0.24).toFixed(2) + ")";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var pt2 = particles[j];
+        var dx = pt.x - pt2.x;
+        var dy = pt.y - pt2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt2.x, pt2.y);
+          ctx.strokeStyle = "rgba(223, 204, 176, " + ((1 - dist / 115) * 0.15).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderBg);
+  }
+  requestAnimationFrame(renderBg);
+})();
+
+// ===== 2. 3D INTERACTIVE LIBRARY BOOKS =====
+(function(){
+  var booksData = [
+    {
+      kicker: "Chapter 01",
+      title: "Life Experiences",
+      org: "Moments in Life",
+      color: "#133b4a",
+      pages: [
+        {
+          img: "ex1.jpg",
+          fallback: "ex2.jpg",
+          caption: "Page 1 \u00B7 The beginning of my driving journey",
+          subhead: "Learning to Drive a Manual Car",
+          desc: "I got my driving licence at the age of 17. My first driving experience was with a manual car, where I learned to control the clutch and change gears.",
+          points: [
+            "Building confidence and feeling less nervous when driving.",
+            "Practising how to use the clutch without stopping the engine.",
+            "Becoming more comfortable and confident when driving on the road."
+          ]
+        },
+        {
+          img: "ex2.jpg",
+          fallback: "ex2.jpg",
+          caption: "Page 2 \u00B7 Playing Bowling",
+          subhead: "Enjoying Bowling",
+          desc: "Playing bowling is one of the activities I enjoy during my free time. It is a fun way to spend time with friends and improve my bowling skills.",
+          points: [
+            "Learning how to aim and throw the bowling ball correctly.",
+            "Enjoying the game and challenging myself to knock down all the pins.",
+            "Enjoying bowling as a fun activity during my free time."
+          ]
+        }
+      ]
+    },
+    {
+      kicker: "Chapter 02",
+      title: "Education",
+      org: "Hard Work and Dedication",
+      color: "#c7b192",
+      pages: [
+        {
+          img: "ex3.jpg",
+          fallback: "ex4.jpg",
+          caption: "Page 1 \u00B7 Receiving Dean's List",
+          subhead: "Academic Achievement",
+          desc: "Receiving the Dean's List was one of my proudest moments during my studies. It made me feel happy and motivated because all my hard work and dedication had paid off. This achievement encouraged me to continue doing my best and maintain good academic results.",
+          points: [
+            "A proud and meaningful achievement throughout my university journey.",
+            "Feeling happy because my hard work and effort finally paid off.",
+            "A reminder to keep believing in myself and never give up."
+          ]
+        },
+        {
+          img: "ex4.jpg",
+          fallback: "ex4.jpg",
+          caption: "Page 2 \u00B7 Preparing for examinations",
+          subhead: "Learning new things and gaining knowledge",
+          desc: "Studying is an important part of my university journey. Throughout my studies, I spend time attending classes, completing assignments, and preparing for examinations. Although sometimes it can be challenging, I always try my best to learn new things and achieve my academic goals.",
+          points: [
+            "Gaining new knowledge and learning different subjects.",
+            "Preparing for examinations and presentations.",
+            "Facing challenges while managing my studies."
+          ]
+        }
+      ]
+    },
+    {
+      kicker: "Chapter 03",
+      title: "Internship Experiences",
+      org: "My Industrial Training",
+      color: "#1d5061",
+      pages: [
+        {
+          img: "ex5.jpg",
+          fallback: "ex6.jpg",
+          caption: "Page 1 \u00B7 Internship",
+          subhead: "My Internship Journey",
+          desc: "My internship at Perbadanan Melaka Holdings Sdn. Bhd. gave me valuable working experience. I learned about documentation, filing, and records management while improving my communication skills, confidence, and responsibility.",
+          points: [
+            "Gaining my first experience in a professional working environment.",
+            "Improving my confidence and problem-solving skills.",
+            "Applying the knowledge I gained during my studies to real workplace tasks."
+          ]
+        },
+        {
+          img: "ex6.jpg",
+          fallback: "ex6.jpg",
+          caption: "Page 2 \u00B7 Completing tasks given by my supervisor.",
+          subhead: "Learning how to handle daily office tasks.",
+          desc: "Learning to handle office tasks helped me understand how daily work is managed. I gained experience in filing documents, using office systems, and completing assigned tasks.",
+          points: [
+            "Checking and maintaining company records.",
+            "Helping colleagues with daily office responsibilities.",
+            "Following my supervisor's instructions and finishing assigned work."
+          ]
+        }
+      ]
+    },
+    {
+      kicker: "Chapter 04",
+      title: "Part-Time Work Experience",
+      org: "Melaka Butterfly and Reptile Sanctuary",
+      color: "#dfd0b8",
+      pages: [
+        {
+          img: "ex7.jpg",
+          fallback: "ex8.jpg",
+          caption: "Page 1 \u00B7 First Part-Time Job.",
+          subhead: "My Part-Time Journey",
+          desc: "Working part-time at Melaka Butterfly and Reptile Sanctuary after SPM gave me new experiences. I learned how to communicate with visitors, work with colleagues, and handle different responsibilities.",
+          points: [
+            "Helping visitors during their visit to the park.",
+            "Learning how to communicate politely with visitors.",
+            "Meeting new people from different backgrounds."
+          ]
+        },
+        {
+          img: "ex8.jpg",
+          fallback: "ex8.jpg",
+          caption: "Page 2 \u00B7 A Day at the Butterfly Department",
+          subhead: "Working at the Butterfly Department",
+          desc: "Working at the Butterfly Department gave me experience in handling daily tasks, learning about butterflies, and improving my communication.",
+          points: [
+            "Getting to know different types of butterflies.",
+            "Improving communication skills through daily interactions.",
+            "Assisting with daily activities at the butterfly park."
+          ]
+        }
+      ]
+    },
+    {
+      kicker: "Chapter 05",
+      title: "Personal Achievements",
+      org: "Personal Milestones",
+      color: "#164150",
+      pages: [
+        {
+          img: "ex9.jpg",
+          fallback: "ex10.jpg",
+          caption: "Page 1 \u00B7 Getting My Driving Licence",
+          subhead: "Getting My Driving Licence at 17",
+          desc: "Getting my driving licence at the age of 17. It was my first step towards becoming more independent.",
+          points: [
+            "Becoming more confident behind the wheel.",
+            "Learning to become more independent.",
+            "Gaining a useful skill for everyday life."
+          ]
+        },
+        {
+          img: "ex10.jpg",
+          fallback: "ex10.jpg",
+          caption: "Page 2 \u00B7 Self-Reward",
+          subhead: "My First Gold Purchase",
+          desc: "Buying my first gold using my own money was a meaningful achievement. I felt proud because I managed to save and buy something valuable through my own effort.",
+          points: [
+            "Rewarding myself with money I earned.",
+            "Learning to save money for something valuable.",
+            "Feeling satisfied with something I worked hard to buy."
+          ]
+        }
+      ]
+    }
+  ];
+
+  var modal         = document.getElementById("bookModal");
+  var spread        = document.getElementById("openSpread");
+  var flipLeaf      = document.getElementById("flipLeaf");
+  var modalKicker   = document.getElementById("modalKicker");
+  var pageIndicator = document.getElementById("pageIndicator");
+  var modalTitle    = document.getElementById("modalTitle");
+  var modalOrg      = document.getElementById("modalOrg");
+  var modalImg      = document.getElementById("modalImg");
+  var modalCaption  = document.getElementById("modalCaption");
+  var modalSubhead  = document.getElementById("modalSubhead");
+  var modalDesc     = document.getElementById("modalDesc");
+  var modalList     = document.getElementById("modalList");
+  var prevBtn       = document.getElementById("prevPageBtn");
+  var nextBtn       = document.getElementById("nextPageBtn");
+  var closeBtn      = document.getElementById("closeBookBtn");
+  var bookBtns      = document.querySelectorAll(".book-unit");
+
+  var activeBookIdx = 0;
+  var activePageIdx = 0;
+
+  function renderPage(direction){
+    var book = booksData[activeBookIdx];
+    var page = book.pages[activePageIdx];
+
+    if(direction){
+      flipLeaf.classList.remove("turning-next", "turning-prev");
+      void flipLeaf.offsetWidth;
+      flipLeaf.classList.add(direction === "next" ? "turning-next" : "turning-prev");
+    }
+
+    spread.style.setProperty("--modal-cover", book.color);
+    modalKicker.textContent   = book.kicker;
+    modalTitle.textContent    = book.title;
+    modalOrg.textContent      = book.org;
+    pageIndicator.textContent = "Page " + (activePageIdx + 1) + " of " + book.pages.length;
+
+    modalImg.onerror = function(){ this.onerror = null; this.src = page.fallback; };
+    modalImg.src = page.img;
+    modalCaption.textContent = page.caption;
+    modalSubhead.textContent = page.subhead;
+    modalDesc.textContent    = page.desc;
+
+    modalList.innerHTML = "";
+    page.points.forEach(function(pt){
+      var li = document.createElement("li");
+      li.textContent = pt;
+      modalList.appendChild(li);
+    });
+
+    prevBtn.disabled = (activePageIdx === 0);
+    nextBtn.disabled = (activePageIdx === book.pages.length - 1);
+  }
+
+  bookBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activeBookIdx = parseInt(btn.getAttribute("data-book"), 10) || 0;
+      activePageIdx = 0;
+      renderPage(null);
+      modal.classList.add("open");
+    });
+  });
+
+  prevBtn.addEventListener("click", function(){
+    if(activePageIdx > 0){
+      activePageIdx--;
+      renderPage("prev");
+    }
+  });
+
+  nextBtn.addEventListener("click", function(){
+    var max = booksData[activeBookIdx].pages.length - 1;
+    if(activePageIdx < max){
+      activePageIdx++;
+      renderPage("next");
+    }
+  });
+
+  function closeModal(){
+    modal.classList.remove("open");
+  }
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!modal.classList.contains("open")) return;
+    if(e.key === "Escape") closeModal();
+    if(e.key === "ArrowRight" && !nextBtn.disabled) nextBtn.click();
+    if(e.key === "ArrowLeft" && !prevBtn.disabled) prevBtn.click();
+  });
+})();
+
+// ===== 3. FLOATING BACK-TO-TOP ARROW BUTTON =====
+var upBtn = document.getElementById("up");
+window.addEventListener("scroll", function () {
+  if (window.scrollY > 280) {
+    upBtn.classList.add("visible");
+  } else {
+    upBtn.classList.remove("visible");
+  }
+});
+upBtn.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

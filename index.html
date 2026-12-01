@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amanina Fatini">
+<meta name="description" content="Personal website of Amanina Fatini, UiTM IMD318 project">
+<title>Index | Amanina Fatini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- MULTI-LAYERED ANIMATED 3D BACKGROUND (DEEP TEAL & MUTED SAND) -->
+<canvas id="bgMotionCanvas" aria-hidden="true"></canvas>
+<div class="bg-perspective-floor" aria-hidden="true"></div>
+<div class="bg-geo-layer" aria-hidden="true">
+  <div class="bg-halo h1"></div>
+  <div class="bg-halo h2"></div>
+  <div class="bg-diamond d1"></div>
+  <div class="bg-diamond d2"></div>
+</div>
+<div class="ambient-orb orb-1" aria-hidden="true"></div>
+<div class="ambient-orb orb-2" aria-hidden="true"></div>
+<div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+<!-- Shared Metallic Gold Gradient Definition for Luxury 3D Stickers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="blob" clipPathUnits="objectBoundingBox">
+      <path d="M0.06,0 L0.60,0 C0.68,0 0.68,0.09 0.76,0.09 L0.93,0.09 C0.98,0.09 1,0.12 1,0.17 L1,0.60 C1,0.66 0.96,0.68 0.92,0.68 C0.86,0.68 0.84,0.74 0.84,0.80 L0.84,0.94 C0.84,0.98 0.82,1 0.78,1 L0.06,1 C0.02,1 0,0.97 0,0.93 L0,0.07 C0,0.03 0.02,0 0.06,0 Z"/>
+    </clipPath>
+    <linearGradient id="sandGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#f5ede0"/>
+      <stop offset="100%" stop-color="#c4ab87"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">AF.</span>
+        <span class="brand-text">
+          <strong>AMANINA FATINI</strong>
+          <small>Personal Folio &middot; 2026</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav on" href="index.html" aria-current="page"><span class="num">01</span>Home</a>
+        <a class="nav" href="biodata.html"><span class="num">02</span>Bio</a>
+        <a class="nav" href="experience.html"><span class="num">03</span>Exp</a>
+        <a class="nav" href="education.html"><span class="num">04</span>Edu</a>
+        <a class="nav" href="family.html"><span class="num">05</span>Family</a>
+        <a class="nav" href="gallery.html"><span class="num">06</span>Gallery</a>
+        <a class="nav" href="contact.html"><span class="num">07</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div>
+  <main id="main">
+
+    <header class="top">
+      <div>
+        <h1 id="greet">Hello There!</h1>
+        <p class="prep">Prepared for Madam Ummu Asyikin Binti Othman</p>
+        <p>Welcome to my personal website. Discover my story and memories.</p>
+        <div class="a11y-bar" role="region" aria-label="Accessibility options">
+          <button type="button" class="a11y-btn" id="toggleSize">A+ Text Size</button>
+          <button type="button" class="a11y-btn" id="toggleContrast">High Contrast</button>
+        </div>
+      </div>
+
+      <a class="avatar-wrap" href="flower.jpg" target="_blank" title="Click thumbnail to view full photo">
+        <img class="avatar" src="flower.jpg" alt="Cherry blossom flowers thumbnail" width="62" height="62">
+      </a>
+    </header>
+
+    <div class="stage">
+      <div class="heroWrap">
+      <section class="hero" aria-label="Introduction">
+        <img class="bg" src="images/hero.jpg" alt="" onerror="this.style.display='none'">
+        <div class="txt">
+          <small>PERSONAL PORTFOLIO</small>
+          <h2>AMANINA FATINI BINTI<br>MOHD NOR AZMAN</h2>
+          <h3><span id="type" data-words="Student|UiTM|IMD318|Website"></span></h3>
+          <p>A <abbr title="Universiti Teknologi MARA">UiTM</abbr> student sharing my story, studies and favourite memories.</p>
+          <a class="btn" href="biodata.html">Know Me Better &rarr;</a>
+        </div>
+
+        <!-- 3D Gyroscopic Monogram Crest -->
+        <div class="hero-3d-widget" id="heroCrestWidget" title="Interactive 3D Folio Crest">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="hero-ring r2" aria-hidden="true"></div>
+          <div class="crest-coin">
+            <div class="crest-face crest-front">
+              <strong>AF.</strong>
+              <span>Folio &middot; 2026</span>
+            </div>
+            <div class="crest-face crest-back">
+              <b>UiTM</b>
+              <small>IMD318 &middot; JSI1105C</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <aside class="col">
+        <p class="script">Let's Explore</p>
+        <div class="clock" aria-label="Current time">
+          <div class="sun" aria-hidden="true">&#9728;&#65039;</div>
+          <div class="time" id="time">00:00:00</div>
+          <div class="date" id="date">Today</div>
+          <div class="loc">&#128205; Melaka, Malaysia</div>
+        </div>
+        <div class="trip">
+          <h3>Upcoming Milestone <a href="#facts">View all &rarr;</a></h3>
+          <div class="row">
+            <div class="trip-badge-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <b>IMD318 Project Submission</b>
+              <small>Week 10 &middot; <span id="count">counting...</span></small>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- EDITORIAL RIBBON -->
+    <div class="ribbon-wrap reveal-3d" aria-hidden="true">
+      <div class="ribbon-track">
+        <span><b>AMANINA FATINI</b> &bull; PERSONAL DIGITAL PORTFOLIO 2026 &bull; UITM CAWANGAN JOHOR &bull; DIPLOMA IN INFORMATION MANAGEMENT &bull;</span>
+        <span><b>AMANINA FATINI</b> &bull; PERSONAL DIGITAL PORTFOLIO 2026 &bull; UITM CAWANGAN JOHOR &bull; DIPLOMA IN INFORMATION MANAGEMENT &bull;</span>
+      </div>
+    </div>
+
+    <!-- ===== EXPLORE MY PAGES: EXCLUSIVE 3D METALLIC & ENAMEL STICKER EMBLEMS ===== -->
+    <section class="block reveal-3d" id="explore">
+      <h2>Explore My Pages</h2>
+      <p class="sub">Handpicked chapters of my journey &mdash; tap any royal emblem to enter.</p>
+      <div class="cards" id="cards">
+
+        <!-- 02. BIODATA EMBLEM STICKER -->
+        <a class="card" href="biodata.html" aria-label="Open Biodata">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 02</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 15.3 6.7 18l1-5.8-4.2-4.1 5.9-.8L12 2z"/>
+                  <circle cx="12" cy="11" r="2.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Biodata</b>
+              <small>Who I am &amp; personal profile</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+        <!-- 03. EXPERIENCE EMBLEM STICKER -->
+        <a class="card" href="experience.html" aria-label="Open Experience">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 03</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker" style="animation-delay:-.7s">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Experience</b>
+              <small>What I have done &amp; leadership</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+        <!-- 04. EDUCATION EMBLEM STICKER -->
+        <a class="card" href="education.html" aria-label="Open Education">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 04</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker" style="animation-delay:-1.4s">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Education</b>
+              <small>Where I learn &amp; UiTM journey</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+        <!-- 05. FAMILY EMBLEM STICKER -->
+        <a class="card" href="family.html" aria-label="Open Family">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 05</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker" style="animation-delay:-2.1s">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  <path d="M12 9v5M9.5 11.5h5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Family</b>
+              <small>People I love &amp; cherish</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+        <!-- 06. GALLERY EMBLEM STICKER -->
+        <a class="card" href="gallery.html" aria-label="Open Gallery">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 06</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker" style="animation-delay:-2.8s">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Gallery</b>
+              <small>Memories in 3D frames &amp; CDs</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+        <!-- 07. CONTACT EMBLEM STICKER -->
+        <a class="card" href="contact.html" aria-label="Open Contact">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="sticker-stage">
+            <span class="chapter-pill">Chapter 07</span>
+            <div class="emblem-ring" aria-hidden="true"></div>
+            <div class="luxury-sticker" style="animation-delay:-3.5s">
+              <div class="luxury-sticker-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#sandGoldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div>
+              <b>Contact</b>
+              <small>Say hello &amp; stay connected</small>
+            </div>
+            <span class="go">&rsaquo;</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="block reveal-3d" id="facts">
+      <h2>Quick Facts</h2>
+      <p class="sub">A short summary. Jump to <a href="#media">media</a>.</p>
+      <div class="two">
+        <table>
+          <caption>About me at a glance</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Name</th><td>AMANINA FATINI BINTI MOHD NOR AZMAN</td></tr>
+            <tr><th scope="row">Student ID</th><td>2024439162</td></tr>
+            <tr><th scope="row">Class</th><td>JSI1105C (5<sup>th</sup> Semester)</td></tr>
+            <tr><th scope="row">Programme</th><td><u>Diploma in Information Management</u></td></tr>
+            <tr><th scope="row" rowspan="2">Languages</th><td>Bahasa Melayu</td></tr>
+            <tr><td>English</td></tr>
+          </tbody>
+        </table>
+        <div class="facts-panel">
+          <p>Favourite palette: <span class="hl">DEEP TEAL &amp; MUTED SAND</span> &middot; Vibe: H<sub>2</sub>O &amp; calm days</p>
+          <p style="margin-top:14px"><b>My Top 3 Daily Goals:</b></p>
+          <ol>
+            <li>Complete my 5<sup>th</sup> semester assignments on time</li>
+            <li>Maintain my Dean&rsquo;s List academic performance</li>
+            <li>Capture memorable photos with family and friends</li>
+          </ol>
+          <p style="margin-top:14px"><b>Favourite Things:</b></p>
+          <ul class="custom">
+            <li>Exploring new cafes in Melaka</li>
+            <li>Listening to relaxing playlists</li>
+            <li>Studying at <a href="https://johor.uitm.edu.my/" target="_blank" rel="noopener">UiTM Cawangan Johor</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal-3d" id="media">
+      <h2>Vibe &amp; Soundtrack</h2>
+      <p class="sub">Press play on my favourite Spotify track while exploring my page.</p>
+      <div class="music-lounge">
+        <div class="spotify-stage">
+          <div class="now-playing">
+            <div class="np-info">
+              <small>&#9835; Nina&rsquo;s Rotation</small>
+              <b>Featured Spotify Track</b>
+            </div>
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <iframe
+            class="spotify-frame"
+            data-testid="embed-iframe"
+            src="https://open.spotify.com/embed/track/4nA3Z1qfdGRIJsBwBZrE64?utm_source=generator&theme=0&si=a88b61d2465d4450"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify music player">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="reveal-3d">
+    <p>&copy; 2026 <b>AMANINA FATINI</b> (2024439162). This website is my own work, created for
+      <abbr title="Introduction to Web Content Management &amp; Design">IMD318</abbr>,
+      <a href="https://www.uitm.edu.my/" target="_blank" rel="noopener">UiTM</a>. I am responsible for all content.</p>
+    <p style="margin-top:6px">Created: 1 October 2026 &middot; Last updated: 30 November 2026 &middot;
+      <a href="mailto:2024439162@student.uitm.edu.my">2024439162@student.uitm.edu.my</a> &middot; <a href="#main">Back to top</a></p>
+  </footer>
+  </div>
+</div>
+
+<button id="up" aria-label="Back to top">&uarr;</button>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== 1. LIVE ANIMATED 3D BACKGROUND (SILK WAVES + GOLDEN STARDUST + CONSTELLATION) =====
+(function () {
+  var canvas = document.getElementById("bgMotionCanvas");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+  var waveTime = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  for (var p = 0; p < 68; p++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.42 - 0.12,
+      pulse: Math.random() * Math.PI * 2,
+      baseA: Math.random() * 0.55 + 0.2
+    });
+  }
+
+  function renderBg() {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    waveTime += 0.012;
+
+    for (var line = 0; line < 4; line++) {
+      ctx.beginPath();
+      var baseY = h * (0.22 + line * 0.19);
+      for (var x = 0; x <= w; x += 28) {
+        var y =
+          baseY +
+          Math.sin(x * 0.0028 + waveTime + line * 1.3) * 42 +
+          Math.cos(x * 0.005 - waveTime * 0.8) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(223, 204, 176, " + (0.08 - line * 0.012) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.pulse += 0.03;
+
+      if (pt.y < -12) pt.y = h + 12;
+      if (pt.x < -12) pt.x = w + 12;
+      if (pt.x > w + 12) pt.x = -12;
+
+      var alpha = pt.baseA + Math.sin(pt.pulse) * 0.22;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 237, 224, " + Math.max(0.08, alpha).toFixed(2) + ")";
+      ctx.fill();
+
+      var dxM = pt.x - mouse.x;
+      var dyM = pt.y - mouse.y;
+      var distM = Math.sqrt(dxM * dxM + dyM * dyM);
+      if (distM < 165) {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "rgba(245, 237, 224, " + ((1 - distM / 165) * 0.24).toFixed(2) + ")";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var pt2 = particles[j];
+        var dx = pt.x - pt2.x;
+        var dy = pt.y - pt2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt2.x, pt2.y);
+          ctx.strokeStyle = "rgba(223, 204, 176, " + ((1 - dist / 115) * 0.15).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderBg);
+  }
+  requestAnimationFrame(renderBg);
+})();
+
+// ===== 2. 3D SCROLL ENTRANCE OBSERVER =====
+var reveals = document.querySelectorAll(".reveal-3d");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(function (el) { io.observe(el); });
+} else {
+  reveals.forEach(function (el) { el.classList.add("in-view"); });
+}
+
+// ===== 3. 3D MAGNETIC TILT + SPECULAR GLARE ON EXPLORE STICKER CARDS =====
+document.querySelectorAll(".card").forEach(function (card) {
+  var glare = card.querySelector(".card-glare");
+  card.addEventListener("mousemove", function (e) {
+    var rect = card.getBoundingClientRect();
+    var px = (e.clientX - rect.left) / rect.width;
+    var py = (e.clientY - rect.top) / rect.height;
+    var rx = (0.5 - py) * 12;
+    var ry = (px - 0.5) * 14;
+    card.style.transform =
+      "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-6px)";
+    if (glare) {
+      glare.style.background =
+        "radial-gradient(circle at " + (px * 100).toFixed(1) + "% " + (py * 100).toFixed(1) + "%, rgba(245,237,224,.28), transparent 62%)";
+    }
+  });
+  card.addEventListener("mouseleave", function () {
+    card.style.transform = "";
+  });
+});
+
+// ===== 4. GREETING, ACCESSIBILITY, LIVE CLOCK, COUNTDOWN & TYPEWRITER =====
+var h = new Date().getHours();
+var hello = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+document.getElementById("greet").textContent = "Hello There! \uD83D\uDC4B";
+
+document.getElementById("toggleSize").onclick = function () {
+  document.body.classList.toggle("big-text");
+};
+document.getElementById("toggleContrast").onclick = function () {
+  document.body.classList.toggle("high-contrast");
+};
+
+function tick() {
+  var d = new Date();
+  document.getElementById("time").textContent = d.toLocaleTimeString("en-MY");
+  document.getElementById("date").textContent =
+    d.toLocaleDateString("en-MY", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+tick(); setInterval(tick, 1000);
+
+var deadline = new Date("2026-12-03T23:59:00");
+function countdown() {
+  var diff = deadline - new Date();
+  var el = document.getElementById("count");
+  if (diff <= 0) { el.textContent = "submission day!"; return; }
+  var days = Math.floor(diff / 86400000);
+  var hrs = Math.floor(diff % 86400000 / 3600000);
+  el.textContent = days + " days " + hrs + " hrs left";
+}
+countdown(); setInterval(countdown, 60000);
+
+var t = document.getElementById("type");
+var words = t.getAttribute("data-words").split("|");
+var wi = 0, ci = 0, del = false;
+function type() {
+  var w = words[wi];
+  t.textContent = w.slice(0, ci);
+  if (!del && ci === w.length) { del = true; setTimeout(type, 1400); return; }
+  if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+  ci += del ? -1 : 1;
+  setTimeout(type, del ? 50 : 110);
+}
+type();
+
+var toast = document.getElementById("toast");
+try {
+  if (!sessionStorage.getItem("seen")) {
+    toast.textContent = "Welcome to my website! \u2728";
+    setTimeout(function () { toast.className = "show"; }, 600);
+    setTimeout(function () { toast.className = ""; }, 4200);
+    sessionStorage.setItem("seen", "1");
+  }
+} catch (e) {}
+
+var up = document.getElementById("up");
+up.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+window.onscroll = function () { up.style.display = window.scrollY > 400 ? "block" : "none"; };
+</script>
+</body>
+</html>

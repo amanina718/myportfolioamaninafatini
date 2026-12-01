@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amanina Fatini">
+<meta name="description" content="Family of Amanina Fatini, UiTM IMD318 project">
+<title>Family | Amanina Fatini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --maroon-deep:#25050b;
+  --maroon-rich:#3e0913;
+  --maroon-mid:#5c0f1e;
+  --maroon-soft:#7a182b;
+  --sand-light:#f5ede0;
+  --sand:#dfc9ac;
+  --sand-muted:#c4a782;
+  --sand-dark:#967855;
+  --glass:rgba(38,5,12,.86);
+  --sand-outline:rgba(223,201,172,.54);
+  --sand-glow:
+    0 0 0 1px rgba(245,237,224,.38),
+    0 0 28px rgba(223,201,172,.26),
+    inset 0 0 16px rgba(223,201,172,.10),
+    0 26px 60px rgba(14,2,5,.72);
+  --sand-glow-hover:
+    0 0 0 1px rgba(245,237,224,.82),
+    0 0 38px rgba(223,201,172,.50),
+    inset 0 0 20px rgba(223,201,172,.16),
+    0 32px 72px rgba(14,2,5,.80);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--sand-light);
+  font:15px/1.65 "Plus Jakarta Sans","Segoe UI",Tahoma,Arial,sans-serif;
+  background-color:var(--maroon-deep);
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(122,24,43,.58) 0%, transparent 48%),
+    radial-gradient(circle at 86% 24%, rgba(223,201,172,.24) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(92,15,30,.62) 0%, transparent 55%),
+    linear-gradient(160deg, #160206 0%, #3a0812 52%, #22040a 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+a{color:var(--sand);text-decoration:none;transition:.25s}
+a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sand-light);outline-offset:3px}
+.script{font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-weight:normal}
+
+/* ===== MULTI-LAYERED ANIMATED 3D BACKGROUND (VELVET MAROON & MUTED SAND) ===== */
+#bgMotionCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.bg-perspective-floor{
+  position:fixed;left:-25%;right:-25%;bottom:-12%;height:56vh;
+  pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(223,201,172,.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223,201,172,.14) 1px, transparent 1px);
+  background-size:74px 74px;
+  transform:perspective(520px) rotateX(72deg);
+  transform-origin:center bottom;
+  mask-image:linear-gradient(to top, rgba(0,0,0,.88) 10%, transparent 88%);
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.88) 10%, transparent 88%);
+  animation:floorGlide 6s linear infinite;
+}
+@keyframes floorGlide{
+  0%{background-position:0 0}
+  100%{background-position:0 74px}
+}
+.bg-geo-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-halo{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(223,201,172,.20);
+  box-shadow:0 0 36px rgba(223,201,172,.10), inset 0 0 24px rgba(223,201,172,.06);
+}
+.bg-halo.h1{
+  width:640px;height:640px;top:-150px;right:-160px;
+  border-style:dashed;
+  animation:bgSpinSlow 42s linear infinite;
+}
+.bg-halo.h2{
+  width:520px;height:520px;bottom:6%;left:-180px;
+  animation:bgSpinReverse 34s linear infinite;
+}
+.bg-diamond{
+  position:absolute;
+  border:1px solid rgba(245,237,224,.18);
+  background:linear-gradient(135deg, rgba(223,201,172,.08), rgba(122,24,43,.12));
+  backdrop-filter:blur(2px);
+}
+.bg-diamond.d1{
+  width:170px;height:170px;top:24%;left:3%;
+  border-radius:28px;
+  animation:floatRotate1 14s ease-in-out infinite alternate;
+}
+.bg-diamond.d2{
+  width:140px;height:140px;top:64%;right:3%;
+  border-radius:50%;
+  border-style:dotted;
+  animation:floatRotate2 12s ease-in-out infinite alternate;
+}
+.ambient-orb{
+  position:fixed;border-radius:50%;filter:blur(95px);
+  pointer-events:none;z-index:0;opacity:.52;
+  animation:orbDrift 14s ease-in-out infinite alternate;
+}
+.orb-1{
+  width:520px;height:520px;top:-120px;left:-100px;
+  background:radial-gradient(circle, rgba(138,26,48,.88), transparent 70%);
+}
+.orb-2{
+  width:460px;height:460px;bottom:-100px;right:-80px;
+  background:radial-gradient(circle, rgba(223,201,172,.42), transparent 70%);
+  animation-delay:-7s;
+}
+.orb-3{
+  width:380px;height:380px;top:40%;left:44%;
+  background:radial-gradient(circle, rgba(92,15,30,.64), transparent 70%);
+  animation-duration:18s;
+}
+
+@keyframes bgSpinSlow{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.06)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+@keyframes bgSpinReverse{
+  0%{transform:rotate(360deg) scale(1.04)}
+  50%{transform:rotate(180deg) scale(.96)}
+  100%{transform:rotate(0deg) scale(1.04)}
+}
+@keyframes floatRotate1{
+  0%{transform:translate3d(0,0,0) rotate(12deg)}
+  100%{transform:translate3d(34px,-42px,0) rotate(58deg)}
+}
+@keyframes floatRotate2{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-38px,-36px,0) scale(1.22)}
+}
+@keyframes orbDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(56px,42px,0) scale(1.14)}
+}
+
+/* 3D Entrance Keyframes */
+@keyframes navSlideDown{
+  0%{opacity:0;transform:translate3d(0,-36px,0) rotateX(-16deg) scale(.96)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+@keyframes heroEnvelope3D{
+  0%{opacity:0;transform:perspective(1400px) translate3d(0,65px,-120px) rotateX(16deg) scale(.9)}
+  100%{opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+@keyframes floatSealPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(38,5,12,.88),0 0 26px rgba(223,201,172,.75),0 12px 24px rgba(0,0,0,.65)}
+  50%{box-shadow:0 0 0 4px rgba(38,5,12,.88),0 0 42px rgba(245,237,224,.98),0 14px 28px rgba(0,0,0,.68)}
+}
+
+.reveal-3d{
+  opacity:0;
+  transform:perspective(1400px) translate3d(0,52px,-70px) rotateX(11deg) scale(.95);
+  transition:
+    opacity .85s cubic-bezier(.22,1,.36,1),
+    transform .95s cubic-bezier(.22,1,.36,1);
+}
+.reveal-3d.in-view{
+  opacity:1;
+  transform:perspective(1400px) translate3d(0,0,0) rotateX(0deg) scale(1);
+}
+
+.app{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+  max-width:1220px;
+  margin:0 auto;
+  padding:22px 24px 36px;
+}
+
+/* ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== */
+.top-nav-wrap{
+  position:sticky;
+  top:16px;
+  z-index:90;
+  animation:navSlideDown .85s cubic-bezier(.22,1,.36,1) both;
+}
+.top-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 22px;
+  border-radius:999px;
+  background:rgba(34,4,10,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:var(--sand-light);
+}
+.brand-badge{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:italic 700 1.05rem "Cormorant Garamond",Georgia,serif;
+  color:var(--maroon-deep);
+  background:linear-gradient(145deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 0 14px rgba(223,201,172,.45);
+}
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+}
+.brand-text strong{
+  font:700 .95rem "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.12em;
+  color:var(--sand-light);
+}
+.brand-text small{
+  font-size:.6rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sand-muted);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.nav-links a.nav{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 15px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--sand);
+  border:1px solid transparent;
+  transition:all .28s ease;
+}
+.nav-links a.nav .num{
+  font-size:.62rem;
+  opacity:.65;
+  font-weight:500;
+}
+.nav-links a.nav:hover{
+  color:var(--sand-light);
+  background:rgba(223,201,172,.14);
+  border-color:var(--sand-outline);
+  box-shadow:0 0 14px rgba(223,201,172,.24);
+}
+.nav-links a.nav.on{
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);
+  font-weight:700;
+  border-color:rgba(255,255,255,.82);
+  box-shadow:0 0 18px rgba(223,201,172,.52);
+}
+.nav-links a.nav.on .num{
+  opacity:.85;
+  color:var(--maroon-deep);
+}
+
+/* ===== SHARED LUXURY MAROON SECTION CARD ===== */
+.slide{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(223,201,172,.15) 0%, transparent 46%),
+    linear-gradient(160deg, rgba(42,6,13,.90) 0%, rgba(68,11,22,.86) 100%);
+  backdrop-filter:blur(12px);
+  border-radius:28px;
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  padding:36px;
+  margin-bottom:28px;
+  overflow:hidden;
+}
+
+/* ===== 1. LUXURY 3D VELVET MAROON ENVELOPE HERO ===== */
+.slide.hero{
+  background:none;
+  backdrop-filter:none;
+  border:0;
+  box-shadow:none;
+  padding:12px 0 8px;
+  overflow:visible;
+  animation:heroEnvelope3D 1.05s cubic-bezier(.22,1,.36,1) .12s both;
+}
+.hero .env{
+  position:relative;
+  z-index:1;
+  max-width:860px;
+  margin:0 auto;
+  background:linear-gradient(155deg, #4b0b17 0%, #24040a 100%);
+  border-radius:24px;
+  padding:48px 30px 76px;
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  perspective:1400px;
+  transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .4s ease;
+}
+.hero .env:hover{
+  box-shadow:var(--sand-glow-hover);
+}
+
+/* Inner Letter Card */
+.hero .letter{
+  position:relative;
+  z-index:2;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(223,201,172,.22) 0%, transparent 65%),
+    linear-gradient(160deg, #540d1b 0%, #2c060d 100%);
+  border-radius:18px;
+  padding:44px 28px;
+  text-align:center;
+  border:1.5px solid rgba(245,237,224,.68);
+  box-shadow:
+    0 0 28px rgba(223,201,172,.35),
+    inset 0 0 0 6px rgba(34,4,10,.72),
+    inset 0 0 0 7px rgba(223,201,172,.26),
+    0 18px 40px rgba(0,0,0,.58);
+  opacity:0;
+  transform:translateY(44px) scale(.94);
+  transition:opacity .38s ease,transform .55s cubic-bezier(.22,1,.36,1);
+}
+.hero .env.open .letter{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity .55s .32s ease,transform .75s .32s cubic-bezier(.22,1,.36,1);
+}
+
+/* Front Pocket & Top Flap */
+.hero .pocket{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  border-radius:22px;
+  pointer-events:none;
+  background:linear-gradient(180deg, #590d1c 0%, #29050c 100%);
+  clip-path:polygon(0 28%,50% 70%,100% 28%,100% 100%,0 100%);
+  box-shadow:inset 0 2px 0 rgba(245,237,224,.38);
+  transition:opacity .35s .2s ease;
+}
+.hero .flap{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:70%;
+  z-index:4;
+  border-radius:22px 22px 0 0;
+  pointer-events:none;
+  background:linear-gradient(180deg, #741426 0%, #3d0812 100%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transform:perspective(1100px) rotateX(0deg);
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));
+  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .25s,z-index 0s .42s;
+}
+.hero .env.open .pocket{opacity:0;transition:opacity .4s .45s}
+.hero .env.open .flap{
+  transform:perspective(1100px) rotateX(180deg);
+  opacity:0;
+  z-index:1;
+  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .3s .55s,z-index 0s .42s;
+}
+
+.hero-kicker{
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--sand);
+  margin:0 0 8px;
+}
+.hero h1{
+  font-size:clamp(2.8rem,5vw,4.3rem);
+  line-height:1.05;
+  margin:0 0 6px;
+  color:#fbf6ee;
+  text-shadow:0 0 24px rgba(223,201,172,.48);
+}
+.hero .sub{
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  margin:0 0 14px;
+  color:var(--sand);
+}
+.hero .from-tag{
+  display:inline-block;
+  margin-top:4px;
+  padding:5px 18px;
+  border-radius:999px;
+  background:rgba(223,201,172,.16);
+  border:1px solid var(--sand-outline);
+  font-size:.82rem;
+  color:var(--sand-light);
+}
+.hero .hint{
+  position:relative;
+  z-index:1;
+  margin:44px 0 0;
+  text-align:center;
+  color:var(--sand);
+  font-size:1.55rem;
+  text-shadow:0 2px 12px rgba(0,0,0,.55);
+  transition:opacity .3s;
+}
+.hero .hint.fade{opacity:0}
+
+/* Luxury Muted Sand Wax Seal Button */
+#seal{
+  position:absolute;
+  left:50%;
+  top:calc(70% - 44px);
+  transform:translateX(-50%);
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  border:2px solid #fff;
+  background:
+    radial-gradient(circle at 32% 28%, #fcf7ef 0%, #dfc9ac 52%, #a6855c 100%);
+  animation:floatSealPulse 3.2s ease-in-out infinite;
+  color:var(--maroon-deep);
+  font:italic 700 1.65rem/1 "Cormorant Garamond",Georgia,serif;
+  display:grid;
+  place-items:center;
+  z-index:6;
+  transition:top .85s cubic-bezier(.22,1,.36,1),transform .28s ease;
+}
+#seal::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:50%;
+  border:1px dashed rgba(38,5,12,.45);
+}
+#seal:hover{
+  transform:translateX(-50%) scale(1.12);
+}
+.env.open #seal{
+  top:calc(100% - 44px);
+}
+
+/* ===== 2. CENTERED EDITORIAL QUOTE CARD ("JUST SO YOU KNOW") ===== */
+.cardp{
+  position:relative;
+  z-index:1;
+  background:rgba(32,4,10,.76);
+  border:1.5px solid var(--sand-outline);
+  border-radius:22px;
+  padding:46px 36px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow:
+    inset 0 0 0 6px rgba(32,4,10,.68),
+    inset 0 0 0 7px rgba(223,201,172,.24);
+}
+.cardp-kicker{
+  display:inline-block;
+  padding:4px 16px;
+  border-radius:999px;
+  background:rgba(223,201,172,.14);
+  border:1px solid var(--sand-outline);
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--sand);
+  margin-bottom:10px;
+}
+.cardp h2{
+  font-size:clamp(2.4rem,4vw,3.3rem);
+  margin:0 0 10px;
+  line-height:1.1;
+  text-align:center;
+  color:var(--sand-light);
+  text-shadow:0 0 20px rgba(223,201,172,.35);
+}
+.cardp .lead{
+  display:inline-block;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#fff;
+  text-align:center;
+  margin:0 auto 14px;
+  padding:6px 22px;
+  border-radius:999px;
+  background:linear-gradient(90deg, transparent, rgba(223,201,172,.16), transparent);
+  border-top:1px solid rgba(223,201,172,.35);
+  border-bottom:1px solid rgba(223,201,172,.35);
+}
+.cardp p{
+  max-width:720px;
+  margin:0 auto;
+  text-align:center;
+  color:#f5ede0;
+  font-size:.95rem;
+  line-height:1.78;
+}
+
+/* ===== 3. 3D INTERACTIVE FAMILY FLIPBOOK (8 PAGES + CLOSE BOOK) ===== */
+.book-section-head{
+  text-align:center;
+  margin-bottom:22px;
+}
+.book-section-head small{
+  display:block;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sand);
+}
+.book-section-head h2{
+  margin:4px 0 0;
+  font:700 clamp(1.8rem,3vw,2.4rem)/1.15 "Cormorant Garamond",Georgia,serif;
+  color:var(--sand-light);
+}
+
+.bookwrap{position:relative;z-index:1;container-type:inline-size}
+.book{
+  position:relative;
+  width:100%;
+  aspect-ratio:50/34;
+  font-size:16px;
+  font-size:calc(100cqw/50);
+  perspective:2600px;
+  transition:transform 1s cubic-bezier(.22,1,.36,1);
+}
+.book[data-state="start"]{transform:translateX(-25%)}
+.book[data-state="end"]{transform:translateX(25%)}
+.leaf{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:50%;
+  height:100%;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(.22,1,.36,1);
+  cursor:pointer;
+}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+  padding:1.6em;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid rgba(223,201,172,.48);
+  box-shadow:0 .4em 1.2em rgba(0,0,0,.58);
+  color:var(--sand-light);
+}
+.face.front{border-radius:0 .8em .8em 0}
+.face.back{transform:rotateY(180deg);border-radius:.8em 0 0 .8em}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front::after{background:linear-gradient(to right,rgba(0,0,0,.44),transparent 11%)}
+.face.back::after{background:linear-gradient(to left,rgba(0,0,0,.44),transparent 11%)}
+
+/* Luxury Maroon & Sand Book Page Textures */
+.cover{
+  background:
+    radial-gradient(circle at 50% 30%, rgba(223,201,172,.22) 0%, transparent 65%),
+    linear-gradient(155deg, #3c0812 0%, #631020 50%, #27040b 100%);
+  outline:.14em solid var(--sand);
+  outline-offset:-1em;
+}
+.gridp{
+  background-color:#350710;
+  background-image:
+    linear-gradient(rgba(223,201,172,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(223,201,172,.09) 1px,transparent 1px);
+  background-size:1.2em 1.2em;
+}
+.blush{
+  background:
+    radial-gradient(circle at 80% 20%, rgba(223,201,172,.18) 0%, transparent 55%),
+    linear-gradient(160deg, #470a16 0%, #29050c 100%);
+}
+.pgtitle{
+  font-size:3.1em;
+  line-height:1;
+  margin:0 0 .22em;
+  color:var(--sand-light);
+  text-shadow:0 2px 12px rgba(223,201,172,.38);
+}
+.btag{
+  display:inline-block;
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);
+  font-size:.58em;
+  font-weight:800;
+  padding:.3em 1.6em;
+  border-radius:999px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:.85em;
+  box-shadow:0 0 12px rgba(223,201,172,.42);
+}
+.cover .pgtitle{font-size:4.4em}
+.cover .big{font-size:3.6em;line-height:1;margin-bottom:.2em}
+.cover .line{
+  font-size:.65em;
+  letter-spacing:.28em;
+  font-weight:700;
+  color:var(--sand);
+  margin:.2em 0 1.2em;
+}
+.stk{position:absolute;font-size:2.2em;line-height:1;filter:drop-shadow(0 .15em .2em rgba(0,0,0,.45))}
+.tape{
+  position:absolute;
+  top:-.7em;
+  left:50%;
+  width:4.4em;
+  height:1.3em;
+  margin-left:-2.2em;
+  transform:rotate(-4deg);
+  background:linear-gradient(90deg, rgba(245,237,224,.78), rgba(196,167,130,.88));
+  box-shadow:0 2px 5px rgba(0,0,0,.35);
+  z-index:2;
+}
+.bp{
+  position:relative;
+  background:rgba(32,4,10,.92);
+  border:1px solid var(--sand-outline);
+  border-radius:.45em;
+  padding:.5em .5em .85em;
+  box-shadow:0 .35em .9em rgba(0,0,0,.55);
+  width:9.6em;
+  text-align:center;
+}
+.bp .ph{aspect-ratio:1/1;border-radius:.3em}
+.book .ph::before{font-size:2em}
+.bp b{display:block;margin-top:.5em;color:var(--sand-light);font-size:.82em;letter-spacing:.03em}
+.r1{transform:rotate(-3.5deg)}
+.r2{transform:rotate(3deg)}
+
+/* Flipbook Table */
+.book table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.68em;
+  background:rgba(32,4,10,.82);
+  border:1px solid var(--sand-outline);
+  border-radius:.6em;
+  overflow:hidden;
+}
+.book caption{
+  text-align:left;
+  font-style:italic;
+  padding-bottom:.4em;
+  color:var(--sand-muted);
+}
+.book th,.book td{
+  padding:.55em .7em;
+  border-bottom:1px solid rgba(223,201,172,.22);
+  text-align:left;
+  color:#f5ede0;
+}
+.book thead th{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.book tbody th{color:var(--sand);font-weight:700}
+
+/* Book Cover Front */
+.face.cvr{
+  padding:0;
+  display:block;
+  color:#fbf6ee;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(223,201,172,.25) 0%, transparent 55%),
+    linear-gradient(155deg, #2b050c 0%, #5c0f1e 52%, #22040a 100%);
+}
+.cvr .tweed{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:48%;
+  background:
+    repeating-linear-gradient(0deg,rgba(245,237,224,.08) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(223,201,172,.09) 0 1px,transparent 1px 3px),
+    #6e1425;
+  border-right:1.5px solid var(--sand-outline);
+}
+.cvr .strip{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  gap:.45em;
+  width:7.4em;
+  padding:.55em;
+  background:rgba(32,4,10,.92);
+  border:1px solid var(--sand-outline);
+  border-radius:.35em;
+  box-shadow:0 .35em .9em rgba(0,0,0,.58);
+}
+.cvr .s1{left:1.6em;top:2em}
+.cvr .s2{left:8em;top:6.5em;transform:rotate(5deg)}
+.cvr .fs{position:relative;aspect-ratio:1/.95;background:#3a0812;overflow:hidden;border-radius:.2em}
+.cvr .fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cvr .fl{position:absolute;right:-1.2em;bottom:2.2em;font-size:10em;line-height:1;transform:rotate(-20deg);opacity:.26}
+.cvr .st{position:absolute;color:var(--sand-light);text-shadow:0 0 .45em rgba(223,201,172,.85);line-height:1}
+.cvr .ctxt{
+  position:absolute;
+  right:1em;
+  top:12.5em;
+  width:10.5em;
+  text-align:center;
+  z-index:3;
+  font-size:1.55em;
+  line-height:1.3;
+  color:#fbf6ee;
+  text-shadow:0 .12em .35em rgba(0,0,0,.78);
+}
+.cvr .tap{
+  position:absolute;
+  right:1.2em;
+  bottom:1.1em;
+  font-size:1.35em;
+  color:var(--sand);
+  z-index:3;
+}
+
+/* Custom Photo Pages inside Flipbook */
+.face.pfp{background:url("fml.jpg") center/cover no-repeat;padding:0}
+.pfp .pf{position:relative;height:100%;aspect-ratio:736/1050;margin:0 auto;background:url("polaroid.png") center/100% 100% no-repeat}
+.pfp .pfph{position:absolute;left:17.3%;top:22.2%;width:65.9%;height:45.9%;overflow:hidden;background:#25050b}
+.pfp .pfph img{display:block;width:100%;height:100%;object-fit:cover}
+
+.face.lacep{padding:0;background:#440914 url("fm.jpg") center/100% 100% no-repeat}
+.lacep .lph{position:absolute;overflow:hidden;background:#350710;border:1px solid var(--sand-outline)}
+.lacep .lph img{display:block;width:100%;height:100%;object-fit:cover}
+.lacep .lph.a{left:25.8%;top:10.3%;width:40.8%;height:32%}
+.lacep .lph.b{left:25.4%;top:56.7%;width:40.5%;height:32.2%}
+.lacep .lcap{position:absolute;left:25.5%;width:41%;text-align:center;color:var(--sand-light);text-shadow:0 2px 8px rgba(0,0,0,.85);font-size:1.35em;line-height:1;letter-spacing:.03em;pointer-events:none;z-index:3}
+.lacep .lcap.a{top:42.8%}
+.lacep .lcap.b{top:89.5%}
+
+.face.sibp{padding:0;background:#2b050c url("sib.jpg") center/100% 100% no-repeat}
+.sibp .sph{position:absolute;left:32.3%;width:36.2%;overflow:hidden;border:1px solid var(--sand-outline)}
+.sibp .sph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.sibp .sph.s1{top:5.1%;height:19.7%}
+.sibp .sph.s2{top:27.9%;height:19.8%}
+.sibp .sph.s3{top:50.6%;height:19.8%}
+.sibp .sph.s4{top:73.3%;height:19.8%}
+.sibp .sph.s4 img{object-position:center 38%}
+
+.sibp .slabel{position:absolute;left:69.5%;right:2%;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--sand-light);font-size:1.15em;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.9);pointer-events:none}
+.sibp .slabel svg{width:1.8em;height:1em;margin-bottom:.15em;stroke:var(--sand-light);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.85))}
+.sibp .slabel.l1{top:10%}
+.sibp .slabel.l2{top:33%}
+.sibp .slabel.l3{top:56%}
+.sibp .slabel.l4{top:78%}
+
+.bookbar{position:relative;z-index:1;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.bookhint{position:relative;z-index:1;text-align:center;color:var(--sand);font-size:1.45rem;margin:.6rem 0 0}
+.btn-close-book{
+  background:rgba(32,4,10,.88);
+  color:var(--sand-light);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:0 0 16px rgba(223,201,172,.26);
+}
+.btn-close-book:hover:not([disabled]){
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);
+  border-color:#fff;
+}
+
+.ph{position:relative;aspect-ratio:4/3;background:var(--maroon-mid);display:grid;place-items:center;overflow:hidden}
+.ph::before{content:"\1F4F7";opacity:.35;font-size:1.8rem}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+ul.heart{list-style:none;padding:0;margin:0;text-align:left}
+ul.heart li{padding-left:22px;position:relative;margin:4px 0;color:#f5ede0}
+ul.heart li::before{content:"\2764";color:var(--sand);position:absolute;left:2px}
+ol{text-align:left;margin:0;padding-left:20px;color:#f5ede0}
+ol li::marker{color:var(--sand);font-weight:bold}
+
+/* ===== 4. AUTO-MOVING 3D HELICAL ARCH GALLERY (NO HEADER TEXT) ===== */
+.helix-section{
+  position:relative;
+  text-align:center;
+  padding-top:28px;
+  padding-bottom:28px;
+}
+
+.helix-viewport{
+  position:relative;
+  width:100%;
+  height:440px;
+  margin:0 auto 14px;
+  perspective:1600px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  cursor:grab;
+  user-select:none;
+  touch-action:pan-y;
+}
+.helix-viewport:active{cursor:grabbing}
+
+/* Spotlight & Floor Reflection Glow */
+.helix-spotlight{
+  position:absolute;
+  top:10px;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(223,201,172,.24) 0%, transparent 68%);
+  pointer-events:none;
+}
+.helix-floor-arc{
+  position:absolute;
+  bottom:16px;
+  width:min(760px,90vw);
+  height:95px;
+  border-radius:50%;
+  border-bottom:2px solid rgba(223,201,172,.48);
+  background:radial-gradient(ellipse at center, rgba(223,201,172,.18) 0%, transparent 72%);
+  transform:rotateX(75deg);
+  pointer-events:none;
+}
+
+.helix-stage{
+  position:relative;
+  width:245px;
+  height:335px;
+  transform-style:preserve-3d;
+}
+
+.helix-card{
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  overflow:hidden;
+  background:#28050c;
+  border:2px solid var(--sand-outline);
+  box-shadow:
+    0 22px 48px rgba(0,0,0,.72),
+    0 0 22px rgba(223,201,172,.26);
+  transform-style:preserve-3d;
+  will-change:transform,opacity,filter;
+  transition:
+    border-color .35s ease,
+    box-shadow .4s ease;
+  cursor:pointer;
+}
+.helix-card.is-center{
+  border-color:#fff;
+  box-shadow:var(--sand-glow-hover);
+}
+.helix-card::before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  z-index:2;
+  border-radius:15px;
+  border:1px solid rgba(245,237,224,.32);
+  pointer-events:none;
+}
+.helix-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+}
+.helix-card .hc-overlay{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:linear-gradient(180deg, rgba(37,5,11,.15) 0%, rgba(37,5,11,.42) 55%, rgba(28,3,8,.95) 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:18px;
+  text-align:left;
+  pointer-events:none;
+}
+.helix-card .hc-num{
+  position:absolute;
+  top:16px;
+  left:16px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:rgba(32,4,10,.78);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--sand-outline);
+  font:italic 700 1.05rem/1 "Cormorant Garamond",Georgia,serif;
+  color:var(--sand-light);
+}
+.helix-card .hc-tag{
+  font-size:.6rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--sand);
+}
+.helix-card .hc-title{
+  font:700 1.35rem/1.12 "Cormorant Garamond",Georgia,serif;
+  color:#fff;
+  margin-top:3px;
+}
+.helix-card .hc-action{
+  margin-top:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  align-self:flex-start;
+  padding:4px 11px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);
+  font-size:.6rem;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .35s ease,transform .35s ease;
+}
+.helix-card.is-center .hc-action{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Thumbnail Dots + Controls */
+.helix-dots{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.h-dot{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  border:1px solid var(--sand-outline);
+  background:rgba(223,201,172,.2);
+  padding:0;
+  transition:all .3s ease;
+}
+.h-dot.active{
+  width:28px;
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  border-color:#fff;
+  box-shadow:0 0 12px rgba(223,201,172,.65);
+}
+
+.helix-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.ctrl-pill{
+  padding:8px 18px;
+  border-radius:999px;
+  background:rgba(32,4,10,.82);
+  border:1.5px solid var(--sand-outline);
+  color:var(--sand-light);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  box-shadow:0 0 14px rgba(223,201,172,.20);
+  transition:all .25s ease;
+}
+.ctrl-pill:hover,
+.ctrl-pill.active{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);
+  border-color:#fff;
+  box-shadow:0 0 18px rgba(223,201,172,.48);
+}
+
+/* ===== 5. 3D PHOTO STUDIO MODAL (360° ROTATION, FLIP CARD & ZOOM INSPECTOR) ===== */
+.studio-modal{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:rgba(20,2,6,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .32s ease,visibility .32s ease;
+}
+.studio-modal.open{
+  opacity:1;
+  visibility:visible;
+}
+.studio-header{
+  width:min(760px,94vw);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.studio-header div small{
+  display:block;
+  font-size:.64rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--sand);
+}
+.studio-header div h3{
+  margin:2px 0 0;
+  font:700 1.55rem/1.1 "Cormorant Garamond",Georgia,serif;
+  color:#fff;
+}
+.studio-close{
+  padding:8px 18px;
+  border-radius:999px;
+  background:rgba(42,6,13,.9);
+  border:1.5px solid var(--sand-outline);
+  color:var(--sand-light);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.studio-close:hover{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);
+  border-color:#fff;
+}
+
+.studio-canvas{
+  position:relative;
+  width:min(760px,94vw);
+  height:min(470px,62vh);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(122,24,43,.42) 0%, rgba(26,3,8,.96) 75%);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow-hover);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  perspective:1400px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+}
+.studio-canvas:active{cursor:grabbing}
+
+.studio-3d-frame{
+  position:relative;
+  width:min(360px,76vw);
+  height:min(360px,48vh);
+  transform-style:preserve-3d;
+  will-change:transform;
+  border-radius:20px;
+  box-shadow:0 28px 65px rgba(0,0,0,.85);
+}
+.studio-face{
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:2.5px solid var(--sand-light);
+  box-shadow:0 0 28px rgba(223,201,172,.48);
+}
+.studio-front{
+  background:#28050c;
+}
+.studio-front img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+}
+.studio-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(223,201,172,.24) 0%, transparent 65%),
+    linear-gradient(155deg, #3a0812 0%, #631020 55%, #24040a 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:26px;
+  text-align:center;
+  box-shadow:
+    inset 0 0 0 8px rgba(28,3,8,.74),
+    inset 0 0 0 9px rgba(223,201,172,.32);
+}
+.studio-back .sb-seal{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:italic 700 1.35rem "Cormorant Garamond",Georgia,serif;
+  color:var(--maroon-deep);
+  background:linear-gradient(145deg, var(--sand-light), var(--sand-muted));
+  border:1.5px solid #fff;
+  margin-bottom:12px;
+}
+.studio-back h4{
+  margin:0;
+  font:700 1.65rem/1.15 "Cormorant Garamond",Georgia,serif;
+  color:#fff;
+}
+.studio-back p{
+  margin:10px 0 0;
+  font-size:.86rem;
+  line-height:1.6;
+  color:var(--sand-light);
+}
+
+.studio-toolbar{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.studio-tip{
+  margin-top:10px;
+  font-size:.74rem;
+  color:var(--sand-muted);
+  text-align:center;
+}
+
+/* ===== NAVIGATION & FOOTER ===== */
+.nextbar{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:10px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 26px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border:1.5px solid #fff;
+  box-shadow:0 0 18px rgba(223,201,172,.40);
+  transition:all .25s ease;
+}
+.btn:hover{
+  background:#fff;
+  color:var(--maroon-deep);
+  transform:translateY(-2px);
+  box-shadow:0 0 26px rgba(245,237,224,.70);
+}
+.btn[disabled]{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+footer{
+  background:linear-gradient(90deg, #2b050c 0%, #520c1a 50%, #2b050c 100%);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  border-radius:26px;
+  color:var(--sand);
+  padding:18px 34px 22px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:.78rem;
+}
+footer b{color:var(--sand-light)}
+footer a{color:var(--sand-light);text-decoration:underline}
+footer a:hover{color:#fff}
+
+/* ===== FLOATING 3D BACK-TO-TOP ARROW BUTTON ===== */
+#up{
+  position:fixed;
+  right:24px;
+  bottom:26px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #fff;
+  background:linear-gradient(145deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:
+    0 0 24px rgba(223,201,172,.62),
+    0 12px 28px rgba(0,0,0,.55);
+  z-index:110;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, background .28s ease;
+}
+#up.visible{
+  display:flex;
+}
+#up:hover{
+  background:#fff;
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:
+    0 0 34px rgba(245,237,224,.88),
+    0 16px 34px rgba(0,0,0,.65);
+}
+
+@media(max-width:960px){
+  .top-nav{border-radius:22px;padding:12px 16px;flex-direction:column;align-items:stretch}
+  .brand{justify-content:center}
+  .nav-links{justify-content:center}
+  .slide{padding:24px 18px}
+  .helix-viewport{height:380px}
+  .helix-stage{width:205px;height:280px}
+}
+@media(max-width:560px){
+  .app{padding:14px 14px 30px}
+  .nav-links a.nav{padding:6px 10px;font-size:.66rem}
+  .nav-links a.nav .num{display:none}
+  .cardp{padding:28px 18px}
+  .helix-viewport{height:340px}
+  .helix-stage{width:175px;height:245px}
+  #up{right:16px;bottom:18px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- MULTI-LAYERED ANIMATED 3D BACKGROUND (VELVET MAROON & MUTED SAND) -->
+<canvas id="bgMotionCanvas" aria-hidden="true"></canvas>
+<div class="bg-perspective-floor" aria-hidden="true"></div>
+<div class="bg-geo-layer" aria-hidden="true">
+  <div class="bg-halo h1"></div>
+  <div class="bg-halo h2"></div>
+  <div class="bg-diamond d1"></div>
+  <div class="bg-diamond d2"></div>
+</div>
+<div class="ambient-orb orb-1" aria-hidden="true"></div>
+<div class="ambient-orb orb-2" aria-hidden="true"></div>
+<div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+<div class="app" id="top">
+
+  <!-- ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">AF.</span>
+        <span class="brand-text">
+          <strong>AMANINA FATINI</strong>
+          <small>Personal Folio &middot; 2026</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav" href="index.html"><span class="num">01</span>Home</a>
+        <a class="nav" href="biodata.html"><span class="num">02</span>Bio</a>
+        <a class="nav" href="experience.html"><span class="num">03</span>Exp</a>
+        <a class="nav" href="education.html"><span class="num">04</span>Edu</a>
+        <a class="nav on" href="family.html" aria-current="page"><span class="num">05</span>Family</a>
+        <a class="nav" href="gallery.html"><span class="num">06</span>Gallery</a>
+        <a class="nav" href="contact.html"><span class="num">07</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== 1. LUXURY 3D VELVET MAROON ENVELOPE HERO ===== -->
+    <section class="slide hero" aria-label="Introduction">
+      <div class="env" id="env">
+        <div class="letter">
+          <p class="hero-kicker">Folio Chapter 05 &middot; Family</p>
+          <h1 class="script">Family is Everything</h1>
+          <p class="sub script">Meet the people I love most</p>
+          <span class="from-tag">With endless love, <b>Amanina</b></span>
+        </div>
+        <div class="pocket" aria-hidden="true"></div>
+        <div class="flap" aria-hidden="true"></div>
+        <button id="seal" type="button" aria-label="Open the envelope">AF</button>
+      </div>
+      <p class="hint script" id="hint">Tap the gold seal to open &#9993;</p>
+    </section>
+
+    <!-- ===== 2. JUST SO YOU KNOW (CENTERED) ===== -->
+    <section class="slide reveal-3d" aria-labelledby="h2">
+      <div class="cardp">
+        <span class="cardp-kicker">Heart &amp; Home</span>
+        <h2 id="h2" class="script">Just So You Know</h2>
+        <div class="lead">My family is my best gift.</div>
+        <p>There are six of us in my family, and every day together is filled with warmth, laughter, and endless support. No matter how busy life gets, they are always my safe place and my biggest motivation.</p>
+      </div>
+    </section>
+
+    <!-- ===== 3. 3D FAMILY FLIPBOOK (8 PAGES + CLOSE BOOK) ===== -->
+    <section class="slide reveal-3d" aria-labelledby="h3">
+      <div class="book-section-head">
+        <small>Interactive Heirloom Album</small>
+        <h2 id="h3">Our Family Story Book</h2>
+      </div>
+
+      <div class="bookwrap">
+        <div class="book" id="book" data-state="start">
+
+          <!-- LEAF 1: page 1 = cover | page 2 = family photo -->
+          <div class="leaf">
+            <div class="face front cvr">
+              <div class="tweed"></div>
+
+              <div class="strip s1">
+                <div class="fs"><img src="cover1.jpg" alt="Photo 1" onerror="this.remove()"></div>
+                <div class="fs"><img src="cover2.jpg" alt="Photo 2" onerror="this.remove()"></div>
+                <div class="fs"><img src="cover3.jpg" alt="Photo 3" onerror="this.remove()"></div>
+              </div>
+              <div class="strip s2">
+                <div class="fs"><img src="cover4.jpg" alt="Photo 4" onerror="this.remove()"></div>
+                <div class="fs"><img src="cover5.jpg" alt="Photo 5" onerror="this.remove()"></div>
+                <div class="fs"><img src="cover6.jpg" alt="Photo 6" onerror="this.remove()"></div>
+              </div>
+
+              <span class="fl" aria-hidden="true">&#127801;</span>
+
+              <span class="st" style="right:2em;top:1.2em;font-size:2.6em" aria-hidden="true">&#9733;</span>
+              <span class="st" style="right:6em;top:3em;font-size:1.6em" aria-hidden="true">&#9733;</span>
+              <span class="st" style="right:1.4em;top:7em;font-size:1.3em" aria-hidden="true">&#9733;</span>
+              <span class="st" style="right:5em;bottom:7em;font-size:1.2em" aria-hidden="true">&#9733;</span>
+              <span class="st" style="right:3em;bottom:3.4em;font-size:2.4em" aria-hidden="true">&#9733;</span>
+              <span class="st" style="left:10em;bottom:2em;font-size:1.5em" aria-hidden="true">&#9733;</span>
+
+              <p class="ctxt script">About<br>Our family<br>Home is where love lives</p>
+              <p class="tap script">Tap to open &rarr;</p>
+            </div>
+            <div class="face back pfp">
+              <div class="pf">
+                <div class="pfph"><img src="myfamily.jpg" alt="Our family photo" onerror="this.remove()"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEAF 2: page 3 = family table | page 4 = parents -->
+          <div class="leaf">
+            <div class="face front gridp">
+              <span class="btag">This is us</span>
+              <h2 class="pgtitle script">Our Family</h2>
+              <table>
+                <caption>Family members</caption>
+                <thead><tr><th scope="col">Who</th><th scope="col">Name</th><th scope="col">Job / Study</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Father</th><td>Mohd Nor Azman Bin Mustapa</td><td>General Helper</td></tr>
+                  <tr><th scope="row">Mother</th><td>Madzeni Binti Abdol Ghani</td><td>Architecture</td></tr>
+                  <tr><th scope="row" rowspan="4">Siblings</th><td>Afiqah Farzana Binti Mohd Nor Azman</td><td>UTeM</td></tr>
+                  <tr><td>Amanina Fatini Binti Mohd Nor Azman</td><td>UiTM</td></tr>
+                  <tr><td>Arissa Faqihah Binti Mohd Nor Azman</td><td>SMK AYER KEROH PPKI</td></tr>
+                  <tr><td>Ahmad Firas Bin Mohd Nor Azman</td><td>SK TUN SAS</td></tr>
+                </tbody>
+              </table>
+              <span class="stk" style="right:.8em;bottom:.8em" aria-hidden="true">&#128247;</span>
+            </div>
+            <div class="face back lacep">
+              <div class="lph a"><img src="father.jpg" alt="Father"></div>
+              <span class="lcap a script">Father</span>
+
+              <div class="lph b"><img src="mother.jpg" alt="Mother"></div>
+              <span class="lcap b script">Mother</span>
+            </div>
+          </div>
+
+          <!-- LEAF 3: page 5 = siblings | page 6 = things we love to do -->
+          <div class="leaf">
+            <div class="face front sibp">
+              <div class="sph s1"><img src="sib1.jpg" alt="Afiqah Farzana"></div>
+              <div class="slabel l1">
+                <svg viewBox="0 0 54 30" aria-hidden="true">
+                  <path d="M46 24 Q28 6 5 14"/>
+                  <path d="M12 8 L4 14 L13 20"/>
+                </svg>
+                <span class="script">1. First child</span>
+              </div>
+
+              <div class="sph s2"><img src="sib2.jpg" alt="Amanina Fatini"></div>
+              <div class="slabel l2">
+                <svg viewBox="0 0 54 30" aria-hidden="true">
+                  <path d="M46 24 Q28 6 5 14"/>
+                  <path d="M12 8 L4 14 L13 20"/>
+                </svg>
+                <span class="script">2. Second child</span>
+              </div>
+
+              <div class="sph s3"><img src="sib3.jpg" alt="Arissa Faqihah"></div>
+              <div class="slabel l3">
+                <svg viewBox="0 0 54 30" aria-hidden="true">
+                  <path d="M46 24 Q28 6 5 14"/>
+                  <path d="M12 8 L4 14 L13 20"/>
+                </svg>
+                <span class="script">3. Third child</span>
+              </div>
+
+              <div class="sph s4"><img src="sib4.jpg" alt="Ahmad Firas"></div>
+              <div class="slabel l4">
+                <svg viewBox="0 0 54 30" aria-hidden="true">
+                  <path d="M46 24 Q28 6 5 14"/>
+                  <path d="M12 8 L4 14 L13 20"/>
+                </svg>
+                <span class="script">4. Fourth child</span>
+              </div>
+            </div>
+
+            <div class="face back gridp">
+              <span class="btag">Things we love to do</span>
+              <h2 class="pgtitle script">Together</h2>
+              <div style="display:grid;grid-template-columns:repeat(2,8em);gap:1em;justify-content:center">
+                <div class="bp r1" style="width:8em"><i class="tape"></i><div class="ph"><img src="din.jpg" alt="Family dinner" onerror="this.remove()"></div><b>Family dinner</b></div>
+                <div class="bp r2" style="width:8em"><i class="tape"></i><div class="ph"><img src="raya.jpg" alt="Hari Raya" onerror="this.remove()"></div><b>Hari Raya</b></div>
+                <div class="bp r2" style="width:8em"><i class="tape"></i><div class="ph"><img src="holid.jpg" alt="Family holiday" onerror="this.remove()"></div><b>Family holiday</b></div>
+                <div class="bp r1" style="width:8em"><i class="tape"></i><div class="ph"><img src="pic.jpg" alt="Family picnic" onerror="this.remove()"></div><b>Family picnic</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEAF 4: page 7 = good to know | page 8 = back cover -->
+          <div class="leaf">
+            <div class="face front blush">
+              <span class="btag">Our family at a glance</span>
+              <h2 class="pgtitle script">Good to Know</h2>
+              <div style="display:flex;gap:1.8em;font-size:.82em;margin-bottom:.8em">
+                <div><small style="display:block;color:var(--sand-muted)">Family members</small><b style="font-size:1.45em;color:#fff">6</b></div>
+                <div><small style="display:block;color:var(--sand-muted)">Hometown</small><b style="font-size:1.45em;color:#fff">Melaka</b></div>
+                <div><small style="display:block;color:var(--sand-muted)">Our favourite food</small><b style="font-size:1.45em;color:#fff">Nasi lemak</b></div>
+              </div>
+              <div style="font-size:.8em;text-align:left;width:100%">
+                <b style="color:var(--sand)">Our family traditions</b>
+                <ol style="margin:.2em 0 .8em;padding-left:1.4em"><li>Breakfast together on weekends</li><li>Balik kampung every Raya</li><li>Family photo every year</li></ol>
+                <b style="color:var(--sand)">What I love about them</b>
+                <ul class="heart" style="margin-top:.2em"><li>They always support me</li><li>They make me laugh</li><li>They teach me kindness</li></ul>
+              </div>
+            </div>
+            <div class="face back cover" id="backCoverClose">
+              <span class="big" aria-hidden="true">&#128149;</span>
+              <h2 class="pgtitle script">With love</h2>
+              <p class="script" style="font-size:2.3em;margin:0;color:var(--sand-light)">Amanina</p>
+              <p class="line" style="margin-top:1.2em">&larr; TAP TO CLOSE BOOK</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bookbar">
+        <button class="btn" id="prev" type="button">&larr; Previous</button>
+        <button class="btn btn-close-book" id="closeBookBtn" type="button">&#128213; Close Book</button>
+        <button class="btn" id="next" type="button">Next page &rarr;</button>
+      </div>
+      <p class="bookhint script">Tap a page or use the buttons to turn or close the book &#128214;</p>
+    </section>
+
+    <!-- ===== 4. AUTO-MOVING 3D HELICAL ARCH GALLERY (NO TITLE TEXT) ===== -->
+    <section class="slide helix-section reveal-3d" aria-label="3D Family Memory Gallery">
+      <div class="helix-viewport" id="helixViewport">
+        <div class="helix-spotlight" aria-hidden="true"></div>
+        <div class="helix-floor-arc" aria-hidden="true"></div>
+        <div class="helix-stage" id="helixStage"></div>
+      </div>
+
+      <div class="helix-dots" id="helixDots" aria-label="Memory selector"></div>
+
+      <div class="helix-controls">
+        <button type="button" class="ctrl-pill" id="prevCardBtn">&larr; Previous</button>
+        <button type="button" class="ctrl-pill active" id="inspectCenterBtn">&#128269; Open 360&deg; Studio</button>
+        <button type="button" class="ctrl-pill" id="nextCardBtn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <div class="nextbar reveal-3d">
+      <a class="btn" href="education.html">&larr; Back: Education</a>
+      <a class="btn" href="gallery.html">Next: Gallery &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="reveal-3d">
+    <div>
+      &copy; 2026 <b>AMANINA FATINI</b> (2024439162) &middot; Created for
+      <abbr title="Introduction to Web Content Management &amp; Design">IMD318</abbr>, UiTM.
+    </div>
+    <div>
+      Created: 1 October 2026 &middot; Last updated: 30 November 2026 &middot;
+      <a href="mailto:2024439162@student.uitm.edu.my">2024439162@student.uitm.edu.my</a> &middot; <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- FLOATING 3D BACK-TO-TOP ARROW BUTTON -->
+<button id="up" aria-label="Back to top" title="Back to top">&uarr;</button>
+
+<!-- ===== 5. 3D PHOTO STUDIO MODAL (360° ROTATION, FLIP CARD & ZOOM INSPECTOR) ===== -->
+<div class="studio-modal" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+  <div class="studio-header">
+    <div>
+      <small id="studioSubtitle">3D Memory Inspector</small>
+      <h3 id="studioTitle">Our Family</h3>
+    </div>
+    <button type="button" class="studio-close" id="closeStudioBtn">Close &times;</button>
+  </div>
+
+  <div class="studio-canvas" id="studioCanvas">
+    <div class="studio-3d-frame" id="studioFrame">
+      <div class="studio-face studio-front">
+        <img id="studioImg" src="myfamily.jpg" alt="Family memory">
+      </div>
+      <div class="studio-face studio-back">
+        <div class="sb-seal">AF.</div>
+        <h4 id="studioBackTitle">Our Family</h4>
+        <p id="studioBackDesc">Precious moments with the people who mean the world to me.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-toolbar">
+    <button type="button" class="ctrl-pill" id="zoomOutBtn">&#8722; Zoom Out</button>
+    <button type="button" class="ctrl-pill" id="zoomInBtn">&#43; Zoom In</button>
+    <button type="button" class="ctrl-pill" id="flip360Btn">&#8635; Flip 180&deg; / Story</button>
+    <button type="button" class="ctrl-pill" id="spin360Btn">&#10227; Full 360&deg; Spin</button>
+    <button type="button" class="ctrl-pill" id="reset3dBtn">Reset View</button>
+  </div>
+  <p class="studio-tip">Drag photo freely to rotate in 3D &middot; Scroll mouse wheel or use buttons to zoom in &amp; out</p>
+</div>
+
+<script>
+// ====== 0A. LIVE ANIMATED 3D BACKGROUND (VELVET SILK WAVES + GOLDEN STARDUST + CONSTELLATIONS) ======
+(function () {
+  var canvas = document.getElementById("bgMotionCanvas");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+  var waveTime = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  for (var p = 0; p < 68; p++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.42 - 0.12,
+      pulse: Math.random() * Math.PI * 2,
+      baseA: Math.random() * 0.55 + 0.2
+    });
+  }
+
+  function renderBg() {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    waveTime += 0.012;
+
+    for (var line = 0; line < 4; line++) {
+      ctx.beginPath();
+      var baseY = h * (0.22 + line * 0.19);
+      for (var x = 0; x <= w; x += 28) {
+        var y =
+          baseY +
+          Math.sin(x * 0.0028 + waveTime + line * 1.3) * 42 +
+          Math.cos(x * 0.005 - waveTime * 0.8) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(223, 201, 172, " + (0.09 - line * 0.012) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.pulse += 0.03;
+
+      if (pt.y < -12) pt.y = h + 12;
+      if (pt.x < -12) pt.x = w + 12;
+      if (pt.x > w + 12) pt.x = -12;
+
+      var alpha = pt.baseA + Math.sin(pt.pulse) * 0.22;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 237, 224, " + Math.max(0.08, alpha).toFixed(2) + ")";
+      ctx.fill();
+
+      var dxM = pt.x - mouse.x;
+      var dyM = pt.y - mouse.y;
+      var distM = Math.sqrt(dxM * dxM + dyM * dyM);
+      if (distM < 165) {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "rgba(245, 237, 224, " + ((1 - distM / 165) * 0.24).toFixed(2) + ")";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var pt2 = particles[j];
+        var dx = pt.x - pt2.x;
+        var dy = pt.y - pt2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt2.x, pt2.y);
+          ctx.strokeStyle = "rgba(223, 201, 172, " + ((1 - dist / 115) * 0.15).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderBg);
+  }
+  requestAnimationFrame(renderBg);
+})();
+
+// ====== 0B. 3D SCROLL ENTRANCE OBSERVER + HERO 3D TILT ======
+(function () {
+  var reveals = document.querySelectorAll(".reveal-3d");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  var envEl = document.getElementById("env");
+  envEl.addEventListener("mousemove", function (e) {
+    var rect = envEl.getBoundingClientRect();
+    var rx = (0.5 - (e.clientY - rect.top) / rect.height) * 6;
+    var ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    envEl.style.transform = "perspective(1400px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+  });
+  envEl.addEventListener("mouseleave", function () {
+    envEl.style.transform = "";
+  });
+})();
+
+// ====== 1. ENVELOPE: tap the gold seal to open, tap again to close ======
+var seal = document.getElementById("seal"),
+    env  = document.getElementById("env"),
+    hint = document.getElementById("hint"),
+    isOpen = false;
+
+seal.onclick = function () {
+  isOpen = !isOpen;
+  env.classList.toggle("open", isOpen);
+  seal.setAttribute("aria-label", isOpen ? "Close the envelope" : "Open the envelope");
+
+  hint.classList.add("fade");
+  setTimeout(function () {
+    hint.innerHTML = isOpen
+      ? "Tap the gold seal again to close &#9993;"
+      : "Tap the gold seal to open &#9993;";
+    hint.classList.remove("fade");
+  }, 300);
+};
+
+// ====== 2. 3D FLIPBOOK (WITH CLOSE BOOK SUPPORT) ======
+var book         = document.getElementById("book"),
+    leaves       = [].slice.call(book.querySelectorAll(".leaf")),
+    prevBtn      = document.getElementById("prev"),
+    nextBtn      = document.getElementById("next"),
+    closeBookBtn = document.getElementById("closeBookBtn"),
+    N = leaves.length,
+    bookState = 0;
+
+function renderBook(moving) {
+  leaves.forEach(function (leaf, i) {
+    leaf.classList.toggle("flipped", i < bookState);
+    var z = (i < bookState) ? 10 + i : N - i;
+    if (moving && moving.indexOf(i) > -1) z = 50;
+    leaf.style.zIndex = z;
+  });
+  book.setAttribute("data-state", bookState === 0 ? "start" : (bookState === N ? "end" : "mid"));
+  prevBtn.disabled = (bookState === 0);
+  closeBookBtn.disabled = (bookState === 0);
+  nextBtn.disabled = (bookState === N);
+}
+
+function goTo(n) {
+  n = Math.max(0, Math.min(N, n));
+  if (n === bookState) return;
+  var moving = [], lo = Math.min(n, bookState), hi = Math.max(n, bookState);
+  for (var i = lo; i < hi; i++) moving.push(i);
+  bookState = n;
+  renderBook(moving);
+  setTimeout(function () { renderBook(); }, 950);
+}
+
+function closeBook() {
+  if (bookState === 0) return;
+  var stepClose = function () {
+    if (bookState > 0) {
+      goTo(bookState - 1);
+      if (bookState > 0) setTimeout(stepClose, 180);
+    }
+  };
+  stepClose();
+}
+
+prevBtn.onclick = function () { goTo(bookState - 1); };
+nextBtn.onclick = function () { goTo(bookState + 1); };
+closeBookBtn.onclick = closeBook;
+
+book.addEventListener("click", function (e) {
+  if (e.target.closest("#backCoverClose")) {
+    e.stopPropagation();
+    closeBook();
+    return;
+  }
+  var face = e.target.closest(".face");
+  if (!face) return;
+  goTo(face.classList.contains("back") ? bookState - 1 : bookState + 1);
+});
+
+renderBook();
+
+// ====== 3. AUTO-MOVING 3D HELICAL ARCH GALLERY + 360° PHOTO STUDIO ======
+(function () {
+  var memories = [
+    { src: "myfamily.jpg", fallback: "cover1.jpg", tag: "All Six of Us", title: "Our Family", desc: "The six of us together — my safe place, my laughter, and my biggest motivation." },
+    { src: "father.jpg", fallback: "cover2.jpg", tag: "Head of Family", title: "Father", desc: "Mohd Nor Azman Bin Mustapa — always guiding and supporting us with quiet strength." },
+    { src: "mother.jpg", fallback: "cover3.jpg", tag: "Heart of Home", title: "Mother", desc: "Madzeni Binti Abdol Ghani — the warmth, patience, and love that holds our home together." },
+    { src: "din.jpg", fallback: "cover4.jpg", tag: "Tradition", title: "Family Dinner", desc: "Sharing stories and favourite dishes around the table after a long day." },
+    { src: "raya.jpg", fallback: "cover5.jpg", tag: "Celebration", title: "Hari Raya", desc: "Balik kampung every Raya dressed in matching colours and festive joy." },
+    { src: "holid.jpg", fallback: "cover6.jpg", tag: "Adventure", title: "Family Holiday", desc: "Exploring new places and capturing unforgettable memories together." },
+    { src: "pic.jpg", fallback: "myfamily.jpg", tag: "Weekend Joy", title: "Family Picnic", desc: "Simple weekend afternoons filled with sunshine, snacks, and endless laughter." }
+  ];
+
+  var stage = document.getElementById("helixStage");
+  var viewport = document.getElementById("helixViewport");
+  var dotsWrap = document.getElementById("helixDots");
+  var prevCardBtn = document.getElementById("prevCardBtn");
+  var nextCardBtn = document.getElementById("nextCardBtn");
+  var inspectCenterBtn = document.getElementById("inspectCenterBtn");
+
+  var total = memories.length;
+  var continuousPos = 0;
+  var targetPos = null;
+  var isHovering = false;
+  var draggingHelix = false;
+  var dragStartX = 0;
+  var dragMoved = false;
+
+  var cardEls = [];
+  var dotEls = [];
+  var imgEls = [];
+
+  memories.forEach(function (item, i) {
+    var card = document.createElement("div");
+    card.className = "helix-card";
+
+    var img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.title;
+    img.onerror = function () { this.onerror = null; this.src = item.fallback; };
+
+    var num = document.createElement("span");
+    num.className = "hc-num";
+    num.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+
+    var overlay = document.createElement("div");
+    overlay.className = "hc-overlay";
+    overlay.innerHTML =
+      '<span class="hc-tag">' + item.tag + '</span>' +
+      '<div class="hc-title">' + item.title + '</div>' +
+      '<span class="hc-action">&#128269; Spin 360&deg; &amp; Zoom</span>';
+
+    card.appendChild(img);
+    card.appendChild(num);
+    card.appendChild(overlay);
+
+    card.addEventListener("click", function () {
+      if (dragMoved) return;
+      var centerIdx = ((Math.round(continuousPos) % total) + total) % total;
+      if (i !== centerIdx) {
+        var diff = i - centerIdx;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        targetPos = Math.round(continuousPos) + diff;
+      } else {
+        openStudio(item, img.currentSrc || item.src);
+      }
+    });
+
+    stage.appendChild(card);
+    cardEls.push(card);
+    imgEls.push(img);
+
+    var dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "h-dot";
+    dot.setAttribute("aria-label", "View " + item.title);
+    dot.addEventListener("click", function () {
+      var centerIdx = ((Math.round(continuousPos) % total) + total) % total;
+      var diff = i - centerIdx;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      targetPos = Math.round(continuousPos) + diff;
+    });
+    dotsWrap.appendChild(dot);
+    dotEls.push(dot);
+  });
+
+  function renderHelix() {
+    var isMobile = window.innerWidth < 640;
+    var spacingX = isMobile ? 115 : 185;
+    var centerIdx = ((Math.round(continuousPos) % total) + total) % total;
+
+    cardEls.forEach(function (card, i) {
+      var rawDiff = i - (continuousPos % total);
+      while (rawDiff > total / 2) rawDiff -= total;
+      while (rawDiff < -total / 2) rawDiff += total;
+
+      var absDiff = Math.abs(rawDiff);
+      var x = rawDiff * spacingX;
+      var z = -absDiff * 135;
+      var y = absDiff * 14;
+      var rotY = -rawDiff * 28;
+      var rotZ = rawDiff * 3.5;
+      var scale = Math.max(0.62, 1 - absDiff * 0.11);
+
+      card.style.zIndex = Math.round(30 - absDiff * 4);
+      card.style.opacity = absDiff > 3.2 ? "0" : String(Math.max(0.32, 1 - absDiff * 0.22));
+      card.style.filter = absDiff < 0.35 ? "brightness(1)" : "brightness(" + Math.max(0.45, 0.85 - absDiff * 0.14).toFixed(2) + ")";
+      card.style.transform =
+        "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, " + z.toFixed(1) + "px) rotateY(" + rotY.toFixed(1) + "deg) rotateZ(" + rotZ.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+      card.classList.toggle("is-center", absDiff < 0.45);
+    });
+
+    dotEls.forEach(function (dot, i) {
+      dot.classList.toggle("active", i === centerIdx);
+    });
+  }
+
+  function tickHelix() {
+    if (targetPos !== null) {
+      var delta = targetPos - continuousPos;
+      if (Math.abs(delta) < 0.01) {
+        continuousPos = targetPos;
+        targetPos = null;
+      } else {
+        continuousPos += delta * 0.12;
+      }
+    } else if (!draggingHelix && !isHovering && !document.body.classList.contains("modal-open")) {
+      continuousPos += 0.0045;
+    }
+    renderHelix();
+    requestAnimationFrame(tickHelix);
+  }
+  requestAnimationFrame(tickHelix);
+
+  viewport.addEventListener("mouseenter", function () { isHovering = true; });
+  viewport.addEventListener("mouseleave", function () { isHovering = false; });
+
+  prevCardBtn.addEventListener("click", function () {
+    targetPos = Math.round(continuousPos) - 1;
+  });
+  nextCardBtn.addEventListener("click", function () {
+    targetPos = Math.round(continuousPos) + 1;
+  });
+  inspectCenterBtn.addEventListener("click", function () {
+    var centerIdx = ((Math.round(continuousPos) % total) + total) % total;
+    var item = memories[centerIdx];
+    openStudio(item, imgEls[centerIdx].currentSrc || item.src);
+  });
+
+  viewport.addEventListener("pointerdown", function (e) {
+    draggingHelix = true;
+    dragMoved = false;
+    targetPos = null;
+    dragStartX = e.clientX;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!draggingHelix) return;
+    var dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 4) dragMoved = true;
+    continuousPos -= dx * 0.0065;
+    dragStartX = e.clientX;
+  });
+  window.addEventListener("pointerup", function () {
+    if (!draggingHelix) return;
+    draggingHelix = false;
+    if (dragMoved) {
+      targetPos = Math.round(continuousPos);
+    }
+  });
+
+  // ====== 3D PHOTO STUDIO (360° ROTATION, FLIP CARD & ZOOM) ======
+  var studioModal = document.getElementById("studioModal");
+  var studioCanvas = document.getElementById("studioCanvas");
+  var studioFrame = document.getElementById("studioFrame");
+  var studioImg = document.getElementById("studioImg");
+  var studioSubtitle = document.getElementById("studioSubtitle");
+  var studioTitle = document.getElementById("studioTitle");
+  var studioBackTitle = document.getElementById("studioBackTitle");
+  var studioBackDesc = document.getElementById("studioBackDesc");
+
+  var rotX = 0, rotY = 0, zoom = 1;
+  var sDragging = false, sStartX = 0, sStartY = 0;
+
+  function applyStudioTransform(smooth) {
+    studioFrame.style.transition = smooth ? "transform .7s cubic-bezier(.22,1,.36,1)" : "none";
+    studioFrame.style.transform =
+      "scale(" + zoom.toFixed(2) + ") rotateX(" + rotX.toFixed(1) + "deg) rotateY(" + rotY.toFixed(1) + "deg)";
+  }
+
+  function openStudio(item, resolvedSrc) {
+    studioImg.src = resolvedSrc;
+    studioSubtitle.textContent = item.tag;
+    studioTitle.textContent = item.title;
+    studioBackTitle.textContent = item.title;
+    studioBackDesc.textContent = item.desc;
+
+    rotX = 0;
+    rotY = 0;
+    zoom = 1;
+    applyStudioTransform(false);
+
+    document.body.classList.add("modal-open");
+    studioModal.classList.add("open");
+  }
+
+  function closeStudio() {
+    studioModal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+  }
+
+  studioCanvas.addEventListener("pointerdown", function (e) {
+    sDragging = true;
+    sStartX = e.clientX;
+    sStartY = e.clientY;
+    studioCanvas.setPointerCapture(e.pointerId);
+  });
+  studioCanvas.addEventListener("pointermove", function (e) {
+    if (!sDragging) return;
+    var dx = e.clientX - sStartX;
+    var dy = e.clientY - sStartY;
+    rotY += dx * 0.55;
+    rotX = Math.max(-45, Math.min(45, rotX - dy * 0.45));
+    sStartX = e.clientX;
+    sStartY = e.clientY;
+    applyStudioTransform(false);
+  });
+  studioCanvas.addEventListener("pointerup", function () {
+    sDragging = false;
+  });
+
+  studioCanvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    zoom += e.deltaY < 0 ? 0.14 : -0.14;
+    zoom = Math.max(0.7, Math.min(2.3, zoom));
+    applyStudioTransform(true);
+  }, { passive: false });
+
+  document.getElementById("zoomInBtn").addEventListener("click", function () {
+    zoom = Math.min(2.3, zoom + 0.25);
+    applyStudioTransform(true);
+  });
+  document.getElementById("zoomOutBtn").addEventListener("click", function () {
+    zoom = Math.max(0.7, zoom - 0.25);
+    applyStudioTransform(true);
+  });
+  document.getElementById("flip360Btn").addEventListener("click", function () {
+    rotY += 180;
+    applyStudioTransform(true);
+  });
+  document.getElementById("spin360Btn").addEventListener("click", function () {
+    rotY += 360;
+    applyStudioTransform(true);
+  });
+  document.getElementById("reset3dBtn").addEventListener("click", function () {
+    rotX = 0;
+    rotY = 0;
+    zoom = 1;
+    applyStudioTransform(true);
+  });
+
+  document.getElementById("closeStudioBtn").addEventListener("click", closeStudio);
+  studioModal.addEventListener("click", function (e) {
+    if (e.target === studioModal) closeStudio();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && studioModal.classList.contains("open")) {
+      closeStudio();
+    }
+  });
+})();
+
+// ====== 4. FLOATING BACK-TO-TOP ARROW BUTTON ======
+var upBtn = document.getElementById("up");
+window.addEventListener("scroll", function () {
+  if (window.scrollY > 300) {
+    upBtn.classList.add("visible");
+  } else {
+    upBtn.classList.remove("visible");
+  }
+});
+upBtn.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

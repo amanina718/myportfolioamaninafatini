@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amanina Fatini">
+<meta name="description" content="Creative 3D Photo Gallery - Amanina Fatini, UiTM IMD318 project">
+<title>Gallery | Amanina Fatini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --maroon-deep:#1e0308;
+  --maroon-rich:#3a0711;
+  --maroon-mid:#5b0e1d;
+  --maroon-soft:#7c172a;
+  --sand-light:#f7efe3;
+  --sand:#dfc9ac;
+  --sand-muted:#c4a782;
+  --sand-dark:#8e6f4b;
+  --glass:rgba(32,4,9,.86);
+  --sand-outline:rgba(223,201,172,.55);
+  --sand-glow:
+    0 0 0 1px rgba(247,239,227,.38),
+    0 0 30px rgba(223,201,172,.26),
+    inset 0 0 20px rgba(223,201,172,.12),
+    0 28px 65px rgba(10,1,3,.78);
+  --sand-glow-hover:
+    0 0 0 1px rgba(247,239,227,.85),
+    0 0 44px rgba(223,201,172,.54),
+    inset 0 0 24px rgba(223,201,172,.20),
+    0 34px 76px rgba(10,1,3,.88);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--maroon-deep);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(132,24,45,.58) 0%, transparent 46%),
+    radial-gradient(circle at 85% 32%, rgba(223,201,172,.18) 0%, transparent 44%),
+    radial-gradient(circle at 50% 88%, rgba(124,23,42,.52) 0%, transparent 55%),
+    linear-gradient(160deg, #160206 0%, #360710 50%, #1c0308 100%);
+  background-attachment:fixed;
+  color:var(--sand-light);
+  font:15px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+a{color:inherit;text-decoration:none;transition:.25s}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--sand-light);
+  outline-offset:3px;
+}
+
+/* ===== MULTI-LAYERED ANIMATED 3D BACKGROUND (ANTI-PLAIN) ===== */
+#bgMotionCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+/* Moving 3D Perspective Floor Grid */
+.bg-perspective-floor{
+  position:fixed;left:-25%;right:-25%;bottom:-12%;height:58vh;
+  pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(223,201,172,.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223,201,172,.13) 1px, transparent 1px);
+  background-size:72px 72px;
+  transform:perspective(520px) rotateX(72deg);
+  transform-origin:center bottom;
+  mask-image:linear-gradient(to top, rgba(0,0,0,.85) 10%, transparent 88%);
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.85) 10%, transparent 88%);
+  animation:floorGlide 6s linear infinite;
+}
+@keyframes floorGlide{
+  0%{background-position:0 0}
+  100%{background-position:0 72px}
+}
+
+/* Floating 3D Geometric Architectural Rings in Background */
+.bg-geo-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-halo{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(223,201,172,.18);
+  box-shadow:0 0 35px rgba(223,201,172,.08), inset 0 0 25px rgba(223,201,172,.06);
+}
+.bg-halo.h1{
+  width:620px;height:620px;top:-140px;right:-160px;
+  border-style:dashed;
+  animation:bgSpinSlow 42s linear infinite;
+}
+.bg-halo.h2{
+  width:520px;height:520px;bottom:8%;left:-180px;
+  animation:bgSpinReverse 34s linear infinite;
+}
+.bg-diamond{
+  position:absolute;
+  border:1px solid rgba(247,239,227,.16);
+  background:linear-gradient(135deg, rgba(223,201,172,.06), transparent);
+  backdrop-filter:blur(2px);
+}
+.bg-diamond.d1{
+  width:180px;height:180px;top:24%;left:6%;
+  border-radius:28px;
+  animation:floatRotate1 14s ease-in-out infinite alternate;
+}
+.bg-diamond.d2{
+  width:140px;height:140px;top:62%;right:5%;
+  border-radius:50%;
+  border-style:dotted;
+  animation:floatRotate2 12s ease-in-out infinite alternate;
+}
+
+/* Drifting Velvet Spotlight Orbs */
+.ambient-orb{
+  position:fixed;border-radius:50%;filter:blur(95px);
+  pointer-events:none;z-index:0;opacity:.52;
+  animation:orbDrift 14s ease-in-out infinite alternate;
+}
+.orb-1{
+  width:520px;height:520px;top:-120px;left:-100px;
+  background:radial-gradient(circle, rgba(155,28,53,.88), transparent 70%);
+}
+.orb-2{
+  width:460px;height:460px;bottom:-100px;right:-80px;
+  background:radial-gradient(circle, rgba(223,201,172,.42), transparent 70%);
+  animation-delay:-7s;
+}
+.orb-3{
+  width:380px;height:380px;top:42%;left:42%;
+  background:radial-gradient(circle, rgba(124,23,42,.55), transparent 70%);
+  animation-duration:18s;
+}
+
+@keyframes bgSpinSlow{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.06)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+@keyframes bgSpinReverse{
+  0%{transform:rotate(360deg) scale(1.04)}
+  50%{transform:rotate(180deg) scale(.96)}
+  100%{transform:rotate(0deg) scale(1.04)}
+}
+@keyframes floatRotate1{
+  0%{transform:translate3d(0,0,0) rotate(12deg)}
+  100%{transform:translate3d(34px,-42px,0) rotate(58deg)}
+}
+@keyframes floatRotate2{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-38px,-36px,0) scale(1.22)}
+}
+@keyframes orbDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(56px,42px,0) scale(1.14)}
+}
+
+/* Keyframes */
+@keyframes navDrop3D{
+  0%{opacity:0;transform:translate3d(0,-34px,0) rotateX(-16deg) scale(.96)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1)}
+}
+@keyframes heroTextIn{
+  0%{opacity:0;transform:translate3d(-36px,24px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes monolithFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-15px,0)}
+}
+@keyframes ringOrbit{
+  0%{transform:rotateX(75deg) rotateY(-12deg) rotateZ(0deg)}
+  100%{transform:rotateX(75deg) rotateY(-12deg) rotateZ(360deg)}
+}
+@keyframes ringOrbitReverse{
+  0%{transform:rotateX(66deg) rotateY(22deg) rotateZ(360deg)}
+  100%{transform:rotateX(66deg) rotateY(22deg) rotateZ(0deg)}
+}
+@keyframes marqueeScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes discSpin{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+.reveal-3d{
+  opacity:0;
+  transform:perspective(1500px) translate3d(0,55px,-80px) rotateX(10deg) scale(.95);
+  transition:
+    opacity .85s cubic-bezier(.22,1,.36,1),
+    transform .95s cubic-bezier(.22,1,.36,1);
+}
+.reveal-3d.in-view{
+  opacity:1;
+  transform:perspective(1500px) translate3d(0,0,0) rotateX(0deg) scale(1);
+}
+
+/* ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== */
+.top-nav-wrap{
+  position:sticky;top:16px;z-index:90;
+  max-width:1240px;margin:0 auto;padding:16px 24px 0;
+  animation:navDrop3D .85s cubic-bezier(.22,1,.36,1) both;
+}
+.top-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 22px;border-radius:999px;
+  background:rgba(34,4,10,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+}
+.brand{
+  display:inline-flex;align-items:center;gap:11px;color:var(--sand-light);
+}
+.brand-badge{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font:italic 700 1.05rem "Cormorant Garamond",Georgia,serif;
+  color:var(--maroon-deep);
+  background:linear-gradient(145deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 0 14px rgba(223,201,172,.45);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text strong{
+  font:700 .95rem "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.12em;color:var(--sand-light);
+}
+.brand-text small{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sand-muted);
+}
+
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a.nav{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 15px;border-radius:999px;
+  font-size:.72rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--sand);border:1px solid transparent;transition:all .28s ease;
+}
+.nav-links a.nav .num{font-size:.62rem;opacity:.65;font-weight:500}
+.nav-links a.nav:hover{
+  color:var(--sand-light);background:rgba(223,201,172,.14);
+  border-color:var(--sand-outline);box-shadow:0 0 14px rgba(223,201,172,.24);
+}
+.nav-links a.nav.on{
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);font-weight:700;
+  border-color:rgba(255,255,255,.88);
+  box-shadow:0 0 20px rgba(223,201,172,.58);
+}
+.nav-links a.nav.on .num{opacity:.85;color:var(--maroon-deep)}
+
+.side-handle{
+  position:fixed;right:20px;top:114px;z-index:40;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font:600 .78rem "Cormorant Garamond",serif;
+  letter-spacing:.22em;color:var(--sand-muted);pointer-events:none;
+}
+
+/* ===== 1. BOLD PREMIUM LANDING PAGE + 6-SIDED PHOTOREALISTIC 3D PRISM ===== */
+.landing-hero{
+  position:relative;z-index:2;
+  max-width:1240px;margin:22px auto 0;
+  padding:42px 42px 46px;
+  border-radius:32px;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(223,201,172,.18) 0%, transparent 52%),
+    radial-gradient(circle at 18% 20%, rgba(124,23,42,.45) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(38,5,12,.88) 0%, rgba(64,10,20,.84) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:32px;
+  overflow:hidden;
+}
+.landing-hero::before,
+.landing-hero::after{
+  content:"";position:absolute;width:90px;height:90px;pointer-events:none;
+  border-color:rgba(247,239,227,.45);border-style:solid;
+}
+.landing-hero::before{top:18px;left:18px;border-width:1.5px 0 0 1.5px;border-radius:14px 0 0 0}
+.landing-hero::after{bottom:18px;right:18px;border-width:0 1.5px 1.5px 0;border-radius:0 0 14px 0}
+
+.landing-copy{
+  position:relative;z-index:3;
+  animation:heroTextIn 1s cubic-bezier(.22,1,.36,1) .1s both;
+}
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 18px;border-radius:999px;
+  background:rgba(223,201,172,.14);
+  border:1px solid var(--sand-outline);
+  box-shadow:0 0 18px rgba(223,201,172,.24);
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--sand);margin-bottom:18px;
+}
+.eyebrow-pill::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--sand-light);box-shadow:0 0 10px #fff;
+}
+.landing-title{
+  font:800 clamp(2.8rem,5.2vw,4.75rem)/.98 "Cinzel",Georgia,serif;
+  letter-spacing:.03em;
+  color:#fff;
+  text-shadow:0 10px 34px rgba(0,0,0,.68);
+  margin-bottom:16px;
+}
+.landing-title span{
+  display:block;
+  font:italic 600 clamp(2.35rem,4.5vw,4.1rem)/1.05 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.01em;
+  background:linear-gradient(120deg, #fff 10%, var(--sand) 55%, var(--sand-muted) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.landing-desc{
+  max-width:520px;
+  font-size:.96rem;line-height:1.78;
+  color:var(--sand-light);opacity:.92;
+  margin-bottom:26px;
+}
+.landing-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  margin-bottom:30px;
+}
+.landing-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  padding-top:20px;
+  border-top:1px solid rgba(223,201,172,.28);
+}
+.l-stat{
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(24,3,8,.62);
+  border:1px solid rgba(223,201,172,.28);
+}
+.l-stat b{
+  display:block;
+  font:700 1.65rem/1 "Cormorant Garamond",Georgia,serif;
+  color:#fff;
+}
+.l-stat small{
+  font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-muted);
+}
+
+/* PHOTOREALISTIC 6-SIDED HEXAGONAL GLASS & BRASS 3D ROTUNDA */
+.sculpture-stage{
+  position:relative;
+  height:500px;
+  display:grid;place-items:center;
+  perspective:1650px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+}
+.sculpture-stage:active{cursor:grabbing}
+
+.studio-backglow{
+  position:absolute;
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle, rgba(223,201,172,.38) 0%, rgba(124,23,42,.28) 45%, transparent 72%);
+  filter:blur(18px);
+  pointer-events:none;
+}
+.studio-pedestal{
+  position:absolute;bottom:20px;
+  width:340px;height:78px;border-radius:50%;
+  background:
+    radial-gradient(ellipse at center, rgba(247,239,227,.42) 0%, rgba(223,201,172,.16) 46%, transparent 74%);
+  border-bottom:2px solid rgba(247,239,227,.68);
+  box-shadow:0 28px 50px rgba(0,0,0,.9);
+  transform:rotateX(75deg);
+  pointer-events:none;
+}
+.orbit-ring{
+  position:absolute;
+  width:430px;height:430px;border-radius:50%;
+  border:1.5px solid rgba(223,201,172,.52);
+  box-shadow:0 0 26px rgba(223,201,172,.32),inset 0 0 20px rgba(223,201,172,.2);
+  pointer-events:none;
+  animation:ringOrbit 20s linear infinite;
+}
+.orbit-ring.r2{
+  width:365px;height:365px;
+  border-style:dashed;
+  border-color:rgba(247,239,227,.45);
+  animation:ringOrbitReverse 14s linear infinite;
+}
+
+.monolith-float{
+  position:relative;
+  width:225px;height:345px;
+  transform-style:preserve-3d;
+  animation:monolithFloat 5.5s ease-in-out infinite;
+}
+.monolith-prism{
+  position:relative;
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.m-face{
+  position:absolute;inset:0;
+  border-radius:20px;
+  overflow:hidden;
+  background:#22040a;
+  border:2px solid rgba(247,239,227,.78);
+  box-shadow:
+    inset 0 0 26px rgba(255,255,255,.24),
+    0 0 34px rgba(223,201,172,.36);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.m-face img{
+  width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+}
+.m-face::before{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(125deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.06) 32%, transparent 56%, rgba(223,201,172,.24) 100%);
+  pointer-events:none;
+}
+.m-face::after{
+  content:"";position:absolute;inset:8px;z-index:3;
+  border-radius:14px;
+  border:1px solid rgba(247,239,227,.48);
+  box-shadow:inset 0 2px 12px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+.m-label{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:4;
+  padding:9px 12px;border-radius:12px;
+  background:rgba(24,3,8,.82);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--sand-outline);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.m-label small{
+  font-size:.55rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);
+}
+.m-label strong{
+  font:700 1rem "Cormorant Garamond",serif;color:#fff;
+}
+.m-label span{
+  font:italic 700 1.05rem "Cormorant Garamond",serif;color:var(--sand);
+}
+
+.h-f1{transform:rotateY(0deg) translateZ(202px)}
+.h-f2{transform:rotateY(60deg) translateZ(202px)}
+.h-f3{transform:rotateY(120deg) translateZ(202px)}
+.h-f4{transform:rotateY(180deg) translateZ(202px)}
+.h-f5{transform:rotateY(240deg) translateZ(202px)}
+.h-f6{transform:rotateY(300deg) translateZ(202px)}
+
+.sculpture-controls{
+  position:absolute;bottom:0;z-index:10;
+  display:flex;align-items:center;gap:8px;
+}
+.mini-pill{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(30,4,9,.88);
+  border:1px solid var(--sand-outline);
+  color:var(--sand-light);
+  font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 0 14px rgba(223,201,172,.22);
+  transition:all .25s ease;
+}
+.mini-pill:hover{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);border-color:#fff;
+}
+
+/* ===== GALLERY-RELEVANT MARQUEE RIBBON ===== */
+.ribbon-wrap{
+  position:relative;z-index:2;
+  max-width:1240px;margin:24px auto;
+  overflow:hidden;
+  border-radius:999px;
+  background:linear-gradient(90deg, rgba(32,4,9,.90), rgba(74,12,24,.88), rgba(32,4,9,.90));
+  backdrop-filter:blur(8px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  padding:11px 0;
+}
+.ribbon-track{
+  display:flex;width:max-content;
+  animation:marqueeScroll 28s linear infinite;
+}
+.ribbon-track span{
+  white-space:nowrap;
+  font:600 .78rem "Cinzel",Georgia,serif;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--sand);padding:0 26px;
+}
+.ribbon-track b{color:#fff}
+
+/* ===== 2. SMOOTH CURVED 3D PANORAMIC EXHIBITION STAGE ===== */
+.pano-section{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto 30px;
+  padding:38px 0 36px;
+  border-radius:30px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(223,201,172,.18) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(38,5,12,.88) 0%, rgba(66,10,21,.84) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  overflow:hidden;
+}
+.pano-head{
+  text-align:center;padding:0 20px;margin-bottom:10px;
+}
+.pano-head small{
+  display:block;font-size:.68rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--sand);
+}
+.pano-head h2{
+  font:700 clamp(1.9rem,3.3vw,2.65rem) "Cinzel",Georgia,serif;
+  color:#fff;margin-top:4px;
+}
+
+.pano-wrap{
+  position:relative;width:100%;height:425px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1400px;
+  user-select:none;touch-action:pan-y;
+  cursor:grab;overflow:hidden;
+}
+.pano-wrap.dragging{cursor:grabbing}
+
+.pano-floor-glow{
+  position:absolute;bottom:14px;
+  width:min(840px,92vw);height:92px;border-radius:50%;
+  border-bottom:2px solid rgba(223,201,172,.5);
+  background:radial-gradient(ellipse at center, rgba(223,201,172,.20) 0%, transparent 72%);
+  transform:rotateX(75deg);
+  pointer-events:none;
+}
+
+.pano-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.pano-card{
+  position:absolute;top:50%;left:50%;
+  width:370px;height:325px;
+  margin-left:-185px;margin-top:-162px;
+  border-radius:20px;overflow:hidden;
+  background:#24040a;
+  border:2px solid var(--sand-outline);
+  box-shadow:0 26px 52px rgba(0,0,0,.78),0 0 24px rgba(223,201,172,.26);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+.pano-card::before{
+  content:"";position:absolute;inset:8px;z-index:2;
+  border-radius:14px;border:1px solid rgba(247,239,227,.36);pointer-events:none;
+}
+.pano-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pano-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(24,3,8,.92) 0%,rgba(24,3,8,.14) 52%,rgba(24,3,8,.22) 100%);
+  pointer-events:none;
+}
+.pano-num{
+  position:absolute;top:16px;right:18px;z-index:3;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(28,3,8,.82);border:1px solid var(--sand-outline);
+  font:italic 700 1rem "Cormorant Garamond",serif;color:var(--sand);
+}
+.pano-meta{
+  position:absolute;left:20px;right:20px;bottom:18px;z-index:3;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  pointer-events:none;
+}
+.pano-meta span{
+  font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);
+}
+.pano-meta strong{
+  font:700 1.25rem "Cormorant Garamond",serif;letter-spacing:.03em;color:#fff;
+}
+
+.pano-controls{
+  position:relative;z-index:30;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;
+  margin-top:8px;padding:0 16px;
+}
+.pnav{
+  width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--sand-outline);
+  background:rgba(32,4,10,.86);
+  color:var(--sand-light);font-size:1.1rem;
+  display:grid;place-items:center;
+  box-shadow:0 0 16px rgba(223,201,172,.22);
+  transition:all .25s ease;
+}
+.pnav:hover{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);border-color:#fff;transform:scale(1.08);
+  box-shadow:0 0 24px rgba(223,201,172,.55);
+}
+.active-caption{min-width:240px;text-align:center}
+.active-caption b{
+  display:block;font:700 1.4rem "Cormorant Garamond",serif;letter-spacing:.03em;color:#fff;
+}
+.active-caption small{
+  font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);
+}
+
+/* ===== 3. 3D CD / VINYL CRATE & POP-OUT DISC DECK ===== */
+.container{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto;padding:0 24px 64px;
+}
+.crate-section{
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(223,201,172,.15) 0%, transparent 58%),
+    linear-gradient(165deg, rgba(34,4,10,.90) 0%, rgba(58,9,18,.88) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:30px;
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  padding:38px 34px 34px;
+  margin-bottom:30px;
+  overflow:hidden;
+}
+
+.sec-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+  gap:18px;margin-bottom:26px;
+}
+.sec-kicker{
+  display:block;font-size:.7rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin-bottom:6px;
+}
+.sec-title{
+  font:700 clamp(1.85rem,3.3vw,2.6rem) "Cinzel",Georgia,serif;
+  letter-spacing:.04em;color:#fff;line-height:1.15;
+}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{
+  padding:8px 18px;border-radius:999px;
+  border:1.5px solid var(--sand-outline);
+  background:rgba(32,4,10,.82);
+  color:var(--sand);
+  font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .25s ease;
+}
+.fbtn:hover,.fbtn.active{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  border-color:#fff;color:var(--maroon-deep);
+  box-shadow:0 0 18px rgba(223,201,172,.45);
+}
+
+/* Top Tracklist Header Row */
+.crate-tracklist{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));
+  gap:10px;
+  padding:14px 16px;
+  margin-bottom:18px;
+  border-radius:18px;
+  background:rgba(20,2,6,.68);
+  border:1px solid rgba(223,201,172,.26);
+}
+.track-tab{
+  text-align:left;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:12px;
+  padding:8px 10px;
+  color:var(--sand-muted);
+  transition:all .25s ease;
+  display:flex;flex-direction:column;gap:4px;
+}
+.track-tab:hover{
+  background:rgba(223,201,172,.1);
+  color:var(--sand-light);
+}
+.track-tab.active{
+  background:rgba(223,201,172,.16);
+  border-color:var(--sand-outline);
+  color:#fff;
+  box-shadow:0 0 16px rgba(223,201,172,.2);
+}
+.track-tab.hide{display:none}
+.track-tab strong{
+  font-size:.74rem;font-weight:700;color:inherit;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.track-tab small{
+  font-size:.62rem;color:var(--sand-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.track-tab .t-play{
+  margin-top:4px;
+  font-size:.66rem;color:var(--sand);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.track-tab.active .t-play{color:#fff}
+
+/* 3D Angled CD / Vinyl Spine & Pop-Out Disc Stage */
+.cd-crate-stage{
+  position:relative;
+  height:420px;
+  perspective:1700px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 50% 65%, rgba(223,201,172,.18) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(20,2,6,.82) 0%, rgba(42,6,13,.95) 100%);
+  border:1px solid rgba(223,201,172,.32);
+  padding:20px;
+  cursor:grab;
+  user-select:none;
+  touch-action:pan-y;
+}
+.cd-crate-stage:active{cursor:grabbing}
+
+.cd-crate-floor{
+  position:absolute;bottom:24px;left:5%;right:5%;height:2px;
+  background:linear-gradient(90deg, transparent, rgba(247,239,227,.65), transparent);
+  box-shadow:0 0 22px rgba(223,201,172,.75);
+  pointer-events:none;
+}
+
+.cd-rack{
+  position:relative;
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+}
+
+.cd-unit{
+  position:absolute;
+  width:270px;height:270px;
+  transform-style:preserve-3d;
+  cursor:pointer;
+  will-change:transform,opacity;
+  transition:
+    transform .65s cubic-bezier(.22,1,.36,1),
+    opacity .5s ease,
+    filter .5s ease;
+}
+.cd-unit.hide{display:none}
+
+.cd-disc{
+  position:absolute;
+  top:11px;right:11px;
+  width:248px;height:248px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(247,239,227,.88);
+  box-shadow:
+    0 14px 32px rgba(0,0,0,.85),
+    0 0 24px rgba(223,201,172,.45);
+  transform:translateX(0px) rotate(0deg);
+  transition:transform .75s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.cd-unit.active .cd-disc{
+  transform:translateX(118px);
+}
+.cd-disc-spin{
+  position:relative;width:100%;height:100%;border-radius:50%;
+}
+.cd-unit.active.playing .cd-disc-spin{
+  animation:discSpin 11s linear infinite;
+}
+.cd-disc-spin img{
+  width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+}
+.cd-disc-spin::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    rgba(255,255,255,.32),
+    rgba(223,201,172,.08),
+    rgba(255,190,210,.26),
+    rgba(255,255,255,.06),
+    rgba(223,201,172,.35),
+    rgba(255,255,255,.32)
+  );
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+.cd-disc-spin::after{
+  content:"";position:absolute;top:50%;left:50%;
+  width:64px;height:64px;margin:-32px 0 0 -32px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle, #1e0308 0 13px, rgba(247,239,227,.88) 14px 20px, rgba(223,201,172,.42) 21px 31px, transparent 32px);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.7);
+  pointer-events:none;
+}
+
+.cd-sleeve{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  border-radius:14px;
+  overflow:hidden;
+  background:#22040a;
+  border:2px solid var(--sand-outline);
+  box-shadow:
+    -10px 18px 36px rgba(0,0,0,.85),
+    inset 0 0 20px rgba(255,255,255,.15);
+  transition:border-color .35s ease,box-shadow .35s ease;
+}
+.cd-unit.active .cd-sleeve{
+  border-color:#fff;
+  box-shadow:var(--sand-glow-hover);
+}
+.cd-sleeve img{
+  width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+}
+.cd-sleeve::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:14px;z-index:3;
+  background:linear-gradient(90deg, rgba(247,239,227,.45), rgba(30,4,9,.75) 55%, rgba(247,239,227,.22));
+  border-right:1px solid rgba(247,239,227,.35);
+  pointer-events:none;
+}
+.cd-sleeve::after{
+  content:"";position:absolute;inset:0;z-index:3;
+  background:linear-gradient(125deg, rgba(255,255,255,.32) 0%, transparent 45%, rgba(24,3,8,.85) 100%);
+  pointer-events:none;
+}
+.cd-sleeve-info{
+  position:absolute;left:22px;right:14px;bottom:14px;z-index:4;
+  pointer-events:none;
+}
+.cd-sleeve-info span{
+  display:inline-block;
+  padding:2px 9px;border-radius:999px;
+  background:rgba(28,3,8,.84);border:1px solid var(--sand-outline);
+  font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);
+  margin-bottom:4px;
+}
+.cd-sleeve-info h3{
+  font:700 1.25rem/1.1 "Cormorant Garamond",serif;color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+}
+
+.crate-player-hud{
+  margin-top:18px;
+  padding:14px 22px;
+  border-radius:999px;
+  background:rgba(24,3,8,.88);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:0 12px 30px rgba(0,0,0,.65);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.hud-now{
+  display:flex;align-items:center;gap:12px;min-width:210px;
+}
+.hud-thumb{
+  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  border:1.5px solid var(--sand-light);
+  animation:discSpin 10s linear infinite;
+}
+.hud-thumb img{width:100%;height:100%;object-fit:cover}
+.hud-now b{
+  display:block;font:700 1.15rem/1.1 "Cormorant Garamond",serif;color:#fff;
+}
+.hud-now small{
+  font-size:.68rem;color:var(--sand-muted);
+}
+
+.hud-transport{
+  display:flex;align-items:center;gap:10px;
+}
+.t-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(42,6,13,.9);
+  border:1px solid var(--sand-outline);
+  color:var(--sand-light);
+  display:grid;place-items:center;
+  font-size:.86rem;
+  transition:all .22s ease;
+}
+.t-btn:hover{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);border-color:#fff;transform:scale(1.08);
+}
+.t-btn.play-main{
+  width:46px;height:46px;
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);border-color:#fff;
+  font-weight:800;
+  box-shadow:0 0 18px rgba(223,201,172,.5);
+}
+
+/* ===== 4. FEATURED VIDEO MEMORIES SECTION ===== */
+.vidgrid{max-width:840px;margin:0 auto}
+.vcard{
+  background:rgba(30,4,9,.92);
+  border:1.5px solid var(--sand-outline);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 20px 44px rgba(0,0,0,.62);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.vcard:hover{
+  transform:translateY(-5px);
+  border-color:#fff;
+  box-shadow:var(--sand-glow-hover);
+}
+.vcard-media{position:relative;aspect-ratio:16/9;background:#140205;overflow:hidden}
+.vcard-media video{width:100%;height:100%;display:block;object-fit:cover;background:#140205}
+.vcard-body{padding:20px 24px 22px}
+.vcard-tag{
+  display:inline-block;font-size:.66rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:4px;
+}
+.vcard-body h3{font:700 1.45rem "Cormorant Garamond",serif;color:#fff;margin-bottom:4px}
+.vcard-body p{font-size:.88rem;color:var(--sand-muted)}
+
+/* ===== 5. NAVIGATION CTA & FOOTER ===== */
+.nav-cta{
+  padding:34px 36px;
+  background:
+    radial-gradient(circle at 80% 50%, rgba(223,201,172,.18) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(46,6,14,.92), rgba(26,3,8,.94));
+  backdrop-filter:blur(10px);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  border-radius:26px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+  margin-bottom:28px;
+}
+.nav-cta h3{font:700 1.55rem "Cinzel",serif;color:#fff;margin-bottom:4px}
+.nav-cta p{color:var(--sand-muted);font-size:.92rem}
+.cta-group{display:flex;flex-wrap:wrap;gap:12px}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 28px;border-radius:999px;
+  background:linear-gradient(135deg, var(--sand-light) 0%, var(--sand-muted) 100%);
+  color:var(--maroon-deep);
+  border:1.5px solid #fff;
+  font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  box-shadow:0 0 20px rgba(223,201,172,.45);
+  transition:all .25s ease;
+}
+.btn-primary:hover{
+  background:#fff;transform:translateY(-2px);
+  box-shadow:0 0 30px rgba(247,239,227,.78);
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:999px;
+  background:rgba(32,4,10,.84);color:var(--sand-light);
+  border:1.5px solid var(--sand-outline);
+  font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  transition:all .25s ease;
+}
+.btn-ghost:hover{
+  border-color:#fff;color:#fff;background:rgba(223,201,172,.16);
+}
+
+/* ===== 6. DUAL-SIDED 3D SPATIAL LIGHTBOX MODAL ===== */
+.lightbox{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(16,2,5,.93);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;
+  transition:opacity .3s ease,visibility .3s ease;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-header{
+  width:min(780px,94vw);
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;
+}
+.lb-header div small{
+  display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);
+}
+.lb-header div h3{
+  font:700 1.55rem/1.1 "Cormorant Garamond",Georgia,serif;color:#fff;margin-top:2px;
+}
+.lb-close{
+  padding:8px 18px;border-radius:999px;
+  background:rgba(40,5,12,.9);border:1.5px solid var(--sand-outline);
+  color:var(--sand-light);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.lb-close:hover{
+  background:linear-gradient(135deg, var(--sand-light), var(--sand-muted));
+  color:var(--maroon-deep);border-color:#fff;
+}
+
+.lb-stage{
+  position:relative;width:min(780px,94vw);height:min(480px,62vh);
+  border-radius:24px;
+  background:radial-gradient(circle at 50% 45%, rgba(124,23,42,.44) 0%, rgba(20,2,5,.97) 75%);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow-hover);
+  overflow:hidden;display:grid;place-items:center;
+  perspective:1400px;cursor:grab;user-select:none;touch-action:none;
+}
+.lb-stage:active{cursor:grabbing}
+.lb-frame{
+  position:relative;
+  width:min(420px,80vw);height:min(360px,48vh);
+  transform-style:preserve-3d;will-change:transform;
+  border-radius:18px;
+  box-shadow:0 28px 65px rgba(0,0,0,.85);
+}
+.lb-face{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:2.5px solid var(--sand-light);
+  box-shadow:0 0 28px rgba(223,201,172,.45);
+}
+.lb-front{background:#22040a}
+.lb-front img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.lb-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(223,201,172,.24) 0%, transparent 65%),
+    linear-gradient(155deg, #3a0812 0%, #631020 55%, #24040a 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:26px;text-align:center;
+  box-shadow:inset 0 0 0 8px rgba(28,3,8,.74),inset 0 0 0 9px rgba(223,201,172,.32);
+}
+.lb-back .seal{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  font:italic 700 1.3rem "Cormorant Garamond",Georgia,serif;
+  color:var(--maroon-deep);
+  background:linear-gradient(145deg, var(--sand-light), var(--sand-muted));
+  border:1.5px solid #fff;margin-bottom:12px;
+}
+.lb-back h4{font:700 1.65rem/1.15 "Cormorant Garamond",Georgia,serif;color:#fff}
+.lb-back p{margin-top:10px;font-size:.86rem;line-height:1.6;color:var(--sand-light)}
+
+.lb-controls{
+  margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+}
+.lb-desc{
+  margin-top:10px;max-width:680px;text-align:center;
+  font-size:.84rem;color:var(--sand-muted);
+}
+
+footer{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto 32px;
+  background:linear-gradient(90deg, #27040a 0%, #4e0b18 50%, #27040a 100%);
+  border:1.5px solid var(--sand-outline);
+  box-shadow:var(--sand-glow);
+  border-radius:26px;
+  color:var(--sand);
+  padding:20px 32px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  font-size:.78rem;
+}
+footer b{color:var(--sand-light)}
+footer a{color:var(--sand-light);text-decoration:underline}
+footer a:hover{color:#fff}
+
+@media(max-width:980px){
+  .top-nav{border-radius:22px;padding:12px 16px;flex-direction:column;align-items:stretch}
+  .brand{justify-content:center}
+  .nav-links{justify-content:center}
+  .side-handle{display:none}
+  .landing-hero{grid-template-columns:1fr;padding:30px 22px 36px;text-align:center}
+  .landing-desc{margin-left:auto;margin-right:auto}
+  .landing-actions{justify-content:center}
+  .sculpture-stage{height:430px}
+  .monolith-float{width:190px;height:295px}
+  .h-f1{transform:rotateY(0deg) translateZ(172px)}
+  .h-f2{transform:rotateY(60deg) translateZ(172px)}
+  .h-f3{transform:rotateY(120deg) translateZ(172px)}
+  .h-f4{transform:rotateY(180deg) translateZ(172px)}
+  .h-f5{transform:rotateY(240deg) translateZ(172px)}
+  .h-f6{transform:rotateY(300deg) translateZ(172px)}
+  .pano-wrap{height:350px}
+  .pano-card{width:290px;height:260px;margin-left:-145px;margin-top:-130px}
+  .crate-section{padding:26px 18px}
+  .cd-crate-stage{height:360px}
+  .cd-unit{width:215px;height:215px}
+  .cd-disc{width:195px;height:195px}
+  .cd-unit.active .cd-disc{transform:translateX(86px)}
+}
+@media(max-width:560px){
+  .nav-links a.nav{padding:6px 10px;font-size:.66rem}
+  .nav-links a.nav .num{display:none}
+  .landing-stats{grid-template-columns:1fr}
+  .pano-card{width:235px;height:220px;margin-left:-117px;margin-top:-110px}
+  .crate-player-hud{border-radius:22px;justify-content:center;text-align:center}
+  footer{margin-left:16px;margin-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+  <!-- MULTI-LAYERED ANIMATED 3D BACKGROUND -->
+  <canvas id="bgMotionCanvas" aria-hidden="true"></canvas>
+  <div class="bg-perspective-floor" aria-hidden="true"></div>
+  <div class="bg-geo-layer" aria-hidden="true">
+    <div class="bg-halo h1"></div>
+    <div class="bg-halo h2"></div>
+    <div class="bg-diamond d1"></div>
+    <div class="bg-diamond d2"></div>
+  </div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+  <!-- ===== TOP EXCLUSIVE EDITORIAL NAVIGATION BAR ===== -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">AF.</span>
+        <span class="brand-text">
+          <strong>AMANINA FATINI</strong>
+          <small>Personal Folio &middot; 2026</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav" href="index.html"><span class="num">01</span>Home</a>
+        <a class="nav" href="biodata.html"><span class="num">02</span>Bio</a>
+        <a class="nav" href="experience.html"><span class="num">03</span>Exp</a>
+        <a class="nav" href="education.html"><span class="num">04</span>Edu</a>
+        <a class="nav" href="family.html"><span class="num">05</span>Family</a>
+        <a class="nav on" href="gallery.html" aria-current="page"><span class="num">06</span>Gallery</a>
+        <a class="nav" href="contact.html"><span class="num">07</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="side-handle" aria-hidden="true">@amaninafatini &middot; photo gallery</div>
+
+  <main id="main">
+
+    <!-- ===== 1. BOLD PREMIUM LANDING PAGE + 6-SIDED PHOTOREALISTIC 3D PRISM ===== -->
+    <div style="padding:0 24px">
+      <section class="landing-hero" aria-label="Gallery Introduction">
+        <div class="landing-copy">
+          <span class="eyebrow-pill">Chapter 06 &middot; Curated Visual Gallery</span>
+          <h1 class="landing-title">
+            CAPTURED
+            <span>Moments in Time</span>
+          </h1>
+          <p class="landing-desc">
+            A visual diary of my favourite chapters &mdash; from Hari Raya celebrations with family in Melaka to unforgettable campus adventures and proud milestones at UiTM.
+          </p>
+
+          <div class="landing-actions">
+            <a href="#panoStageSection" class="btn-primary">Explore Highlights &darr;</a>
+            <a href="#sec-archive" class="btn-ghost">Open 3D CD Archive</a>
+          </div>
+
+          <div class="landing-stats">
+            <div class="l-stat">
+              <b>15+</b>
+              <small>Captured Photos</small>
+            </div>
+            <div class="l-stat">
+              <b>3D</b>
+              <small>CD Disc Deck</small>
+            </div>
+            <div class="l-stat">
+              <b>360&deg;</b>
+              <small>Photo Viewer</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photorealistic 6-Sided Hexagonal Glass & Brass 3D Sculpture -->
+        <div class="sculpture-stage" id="sculptureStage" title="Drag to rotate 6-sided 3D prism">
+          <div class="studio-backglow" aria-hidden="true"></div>
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <div class="orbit-ring r2" aria-hidden="true"></div>
+          <div class="studio-pedestal" aria-hidden="true"></div>
+
+          <div class="monolith-float">
+            <div class="monolith-prism" id="monolithPrism">
+              <div class="m-face h-f1">
+                <img src="fami1.jpg" alt="Hari Raya Together" onerror="this.onerror=null;this.src='sc1.jpg'">
+                <div class="m-label">
+                  <div><small>Family</small><br><strong>Hari Raya</strong></div>
+                  <span>01</span>
+                </div>
+              </div>
+              <div class="m-face h-f2">
+                <img src="mon2.jpg" alt="Dean's List Award" onerror="this.onerror=null;this.src='sc4.jpg'">
+                <div class="m-label">
+                  <div><small>Milestone</small><br><strong>Dean's List</strong></div>
+                  <span>02</span>
+                </div>
+              </div>
+              <div class="m-face h-f3">
+                <img src="fr3.jpg" alt="Classmates & Friends" onerror="this.onerror=null;this.src='sc3.jpg'">
+                <div class="m-label">
+                  <div><small>Campus</small><br><strong>Friends</strong></div>
+                  <span>03</span>
+                </div>
+              </div>
+              <div class="m-face h-f4">
+                <img src="mon1.jpg" alt="Forever Daddy's Little Girl" onerror="this.onerror=null;this.src='sc5.jpg'">
+                <div class="m-label">
+                  <div><small>Moments</small><br><strong>Daddy's Girl</strong></div>
+                  <span>04</span>
+                </div>
+              </div>
+              <div class="m-face h-f5">
+                <img src="fami3.jpg" alt="Family Holiday" onerror="this.onerror=null;this.src='sc6.jpg'">
+                <div class="m-label">
+                  <div><small>Family</small><br><strong>Holiday</strong></div>
+                  <span>05</span>
+                </div>
+              </div>
+              <div class="m-face h-f6">
+                <img src="fr2.jpg" alt="UiTM Fun Run" onerror="this.onerror=null;this.src='sc2.jpg'">
+                <div class="m-label">
+                  <div><small>Campus</small><br><strong>UiTM Run</strong></div>
+                  <span>06</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sculpture-controls">
+            <button type="button" class="mini-pill" id="prismStepBtn">&#8635; Next Photo</button>
+            <button type="button" class="mini-pill" id="prismSpinBtn">&#10227; 360&deg; Spin</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== GALLERY-RELEVANT MARQUEE RIBBON ===== -->
+    <div style="padding:0 24px">
+      <div class="ribbon-wrap reveal-3d" aria-hidden="true">
+        <div class="ribbon-track">
+          <span><b>EVERY FRAME TELLS A STORY</b> &bull; CAPTURED MOMENTS IN TIME &bull; FAMILY, CAMPUS LIFE &amp; PRECIOUS MEMORIES &bull; THROUGH AMANINA'S LENS &bull;</span>
+          <span><b>EVERY FRAME TELLS A STORY</b> &bull; CAPTURED MOMENTS IN TIME &bull; FAMILY, CAMPUS LIFE &amp; PRECIOUS MEMORIES &bull; THROUGH AMANINA'S LENS &bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 2. SMOOTH CURVED 3D PANORAMIC EXHIBITION STAGE ===== -->
+    <div style="padding:0 24px">
+      <section class="pano-section reveal-3d" id="panoStageSection" aria-label="Curved Panoramic Photo Gallery">
+        <div class="pano-head">
+          <small>3D Panoramic Cylinder &middot; Drag, Scroll or Click to Inspect</small>
+          <h2>Signature Highlights</h2>
+        </div>
+
+        <div class="pano-wrap" id="panoWrap">
+          <div class="pano-floor-glow" aria-hidden="true"></div>
+          <div class="pano-track" id="panoTrack">
+
+            <article class="pano-card" data-name="Hari Raya Together" data-role="Family &middot; Melaka Celebration">
+              <span class="pano-num">01</span>
+              <img src="sc1.jpg" alt="Hari Raya Together" onerror="this.onerror=null;this.src='fami1.jpg'">
+              <div class="pano-meta"><span>Family</span><strong>Hari Raya Together</strong></div>
+            </article>
+
+            <article class="pano-card" data-name="Clean &amp; Simple" data-role="Dream Car">
+              <span class="pano-num">02</span>
+              <img src="sc2.jpg" alt="Clean & Simple" onerror="this.onerror=null;this.src='fr2.jpg'">
+              <div class="pano-meta"><span>Car</span><strong>Clean &amp; Simple</strong></div>
+            </article>
+
+            <article class="pano-card" data-name="Weekend Outing" data-role="A little break from assignments and deadlines">
+              <span class="pano-num">03</span>
+              <img src="sc3.jpg" alt="Weekend Outing" onerror="this.onerror=null;this.src='fr3.jpg'">
+              <div class="pano-meta"><span>Friends</span><strong>Weekend Outing</strong></div>
+            </article>
+
+            <article class="pano-card" data-name="Little Moments at Uni" data-role="One chapter, countless memories">
+              <span class="pano-num">04</span>
+              <img src="sc4.jpg" alt="Little Moments at Uni" onerror="this.onerror=null;this.src='mon2.jpg'">
+              <div class="pano-meta"><span>Moments</span><strong>Little Moments at Uni</strong></div>
+            </article>
+
+            <article class="pano-card" data-name="A Timeless Legend" data-role="More than just a machine">
+              <span class="pano-num">05</span>
+              <img src="sc5.jpg" alt="A Timeless Legend" onerror="this.onerror=null;this.src='mon1.jpg'">
+              <div class="pano-meta"><span>Home</span><strong>A Timeless Legend</strong></div>
+            </article>
+
+            <article class="pano-card" data-name="Food Adventures" data-role="Trying something new, one bite at a time">
+              <span class="pano-num">06</span>
+              <img src="sc6.jpg" alt="Food Adventures" onerror="this.onerror=null;this.src='fami3.jpg'">
+              <div class="pano-meta"><span>Food</span><strong>Food Adventures</strong></div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="pano-controls">
+          <button class="pnav" id="prevBtn" type="button" aria-label="Previous photo">&#8592;</button>
+          <div class="active-caption" aria-live="polite">
+            <b id="capName">Hari Raya Together</b>
+            <small id="capRole">Family &middot; Melaka Celebration</small>
+          </div>
+          <button class="pnav" id="nextBtn" type="button" aria-label="Next photo">&#8594;</button>
+          <button class="fbtn active" id="autoGlideBtn" type="button">Auto-Glide: ON</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 3. 3D CD / VINYL DISC CRATE PHOTO ARCHIVE ===== -->
+    <div class="container">
+      <section class="crate-section reveal-3d" aria-labelledby="sec-archive">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Interactive 3D CD Memory Deck &middot; Select Any Album to Slide &amp; Spin Disc</span>
+            <h2 class="sec-title" id="sec-archive">Photo Archive</h2>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter photos by category">
+            <button class="fbtn active" type="button" data-filter="all">All</button>
+            <button class="fbtn" type="button" data-filter="family">Family</button>
+            <button class="fbtn" type="button" data-filter="campus">Campus &amp; Friends</button>
+            <button class="fbtn" type="button" data-filter="moments">Moments</button>
+          </div>
+        </div>
+
+        <!-- Tracklist Selector Row -->
+        <div class="crate-tracklist" id="crateTracklist" aria-label="Photo album tracklist"></div>
+
+        <!-- 3D Angled Jewel Case & Spinning Picture Disc Stage -->
+        <div class="cd-crate-stage" id="cdCrateStage">
+          <div class="cd-crate-floor" aria-hidden="true"></div>
+          <div class="cd-rack" id="cdRack"></div>
+        </div>
+
+        <!-- Bottom Player Transport Controls -->
+        <div class="crate-player-hud">
+          <div class="hud-now">
+            <div class="hud-thumb"><img id="hudImg" src="fami1.jpg" alt=""></div>
+            <div>
+              <b id="hudTitle">Hari Raya Together</b>
+              <small id="hudDesc">Melaka &middot; Family celebration</small>
+            </div>
+          </div>
+
+          <div class="hud-transport">
+            <button type="button" class="t-btn" id="cdPrevBtn" aria-label="Previous disc">&#9198;</button>
+            <button type="button" class="t-btn play-main" id="cdPlayBtn" aria-label="Toggle auto play">&#10074;&#10074;</button>
+            <button type="button" class="t-btn" id="cdNextBtn" aria-label="Next disc">&#9197;</button>
+          </div>
+
+          <button type="button" class="btn-primary" id="cdInspectBtn">&#128269; Full 360&deg; View</button>
+        </div>
+      </section>
+
+      <!-- ===== 4. FEATURED VIDEO MEMORIES SECTION ===== -->
+      <section class="crate-section reveal-3d" aria-label="Video Memories">
+        <div class="vidgrid">
+          <article class="vcard">
+            <div class="vcard-media">
+              <video controls preload="metadata">
+                <source src="vid2.mov" type="video/mp4">
+              </video>
+            </div>
+            <div class="vcard-body">
+              <span class="vcard-tag">Featured Motion Reel</span>
+              <h3>Moments</h3>
+              <p>Special clips captured together</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 5. NAVIGATION BAR ===== -->
+      <section class="nav-cta reveal-3d" aria-label="Page navigation">
+        <div>
+          <h3>Return to My Family</h3>
+          <p>Go back to the family showcase or continue to the contact page.</p>
+        </div>
+        <div class="cta-group">
+          <a class="btn-primary" href="family.html">&larr; Back to Family</a>
+          <a class="btn-ghost" href="contact.html">Next: Contact &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== 6. DUAL-SIDED 3D SPATIAL LIGHTBOX MODAL ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-header">
+      <div>
+        <small id="lbCat">3D Spatial Inspector</small>
+        <h3 id="lbTitle">Hari Raya Together</h3>
+      </div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">Close &times;</button>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-frame" id="lbFrame">
+        <div class="lb-face lb-front">
+          <img id="lbImg" src="" alt="">
+        </div>
+        <div class="lb-face lb-back">
+          <div class="seal">AF.</div>
+          <h4 id="lbBackTitle">Hari Raya Together</h4>
+          <p id="lbBackDesc">Melaka &middot; Family celebration</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lb-controls">
+      <button type="button" class="fbtn" id="lbZoomOut">&#8722; Zoom Out</button>
+      <button type="button" class="fbtn" id="lbZoomIn">&#43; Zoom In</button>
+      <button type="button" class="fbtn" id="lbFlip">&#8635; Flip 180&deg; / Story</button>
+      <button type="button" class="fbtn" id="lbSpin">&#10227; 360&deg; Spin</button>
+      <button type="button" class="fbtn" id="lbReset">Reset View</button>
+    </div>
+    <p class="lb-desc">Drag photo freely to rotate in 3D &middot; Scroll mouse wheel or use buttons to zoom in &amp; out</p>
+  </div>
+
+  <div style="padding:0 24px">
+    <footer class="reveal-3d">
+      <div>
+        &copy; 2026 <b>AMANINA FATINI</b> (2024439162) &middot; Created for
+        <abbr title="Introduction to Web Content Management &amp; Design">IMD318</abbr>, UiTM.
+      </div>
+      <div>
+        Created: 1 October 2026 &middot; Last updated: 30 November 2026 &middot;
+        <a href="mailto:2024439162@student.uitm.edu.my">2024439162@student.uitm.edu.my</a> &middot; <a href="#main">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  // ===== 0A. LIVE ANIMATED BACKGROUND: FLOWING SILK WAVES + GOLDEN STARDUST + CONSTELLATIONS =====
+  var canvas = document.getElementById("bgMotionCanvas");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+  var waveTime = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  for (var p = 0; p < 70; p++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.42 - 0.12,
+      pulse: Math.random() * Math.PI * 2,
+      baseA: Math.random() * 0.55 + 0.2
+    });
+  }
+
+  function renderBackgroundMotion() {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    waveTime += 0.012;
+
+    // 1. Flowing Luxury Silk Light Ribbons across background
+    for (var line = 0; line < 4; line++) {
+      ctx.beginPath();
+      var baseY = h * (0.24 + line * 0.18);
+      for (var x = 0; x <= w; x += 28) {
+        var y =
+          baseY +
+          Math.sin(x * 0.0028 + waveTime + line * 1.3) * 42 +
+          Math.cos(x * 0.005 - waveTime * 0.8) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(223, 201, 172, " + (0.075 - line * 0.012) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    // 2. Twinkling Golden Stardust & Constellation Links
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.pulse += 0.03;
+
+      if (pt.y < -12) pt.y = h + 12;
+      if (pt.x < -12) pt.x = w + 12;
+      if (pt.x > w + 12) pt.x = -12;
+
+      var alpha = pt.baseA + Math.sin(pt.pulse) * 0.22;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(247, 239, 227, " + Math.max(0.08, alpha).toFixed(2) + ")";
+      ctx.fill();
+
+      // Connect nearby particles & interactive mouse aura
+      var dxM = pt.x - mouse.x;
+      var dyM = pt.y - mouse.y;
+      var distM = Math.sqrt(dxM * dxM + dyM * dyM);
+      if (distM < 165) {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "rgba(247, 239, 227, " + ((1 - distM / 165) * 0.24).toFixed(2) + ")";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var pt2 = particles[j];
+        var dx = pt.x - pt2.x;
+        var dy = pt.y - pt2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt2.x, pt2.y);
+          ctx.strokeStyle = "rgba(223, 201, 172, " + ((1 - dist / 115) * 0.14).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(renderBackgroundMotion);
+  }
+  requestAnimationFrame(renderBackgroundMotion);
+
+  // ===== 0B. 3D SCROLL ENTRANCE OBSERVER =====
+  var reveals = document.querySelectorAll(".reveal-3d");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  // ===== 1. PHOTOREALISTIC 6-SIDED HEXAGONAL 3D PRISM SCULPTURE =====
+  var sculptureStage = document.getElementById("sculptureStage");
+  var monolithPrism  = document.getElementById("monolithPrism");
+  var mRotY = -15;
+  var mRotX = -5;
+  var mTargetY = null;
+  var mDragging = false;
+  var mStartX = 0;
+  var mStartY = 0;
+
+  function animateMonolith() {
+    if (mTargetY !== null) {
+      var diff = mTargetY - mRotY;
+      if (Math.abs(diff) < 0.15) {
+        mRotY = mTargetY;
+        mTargetY = null;
+      } else {
+        mRotY += diff * 0.1;
+      }
+    } else if (!mDragging) {
+      mRotY += 0.32;
+    }
+    monolithPrism.style.transform =
+      "rotateX(" + mRotX.toFixed(2) + "deg) rotateY(" + mRotY.toFixed(2) + "deg)";
+    requestAnimationFrame(animateMonolith);
+  }
+  requestAnimationFrame(animateMonolith);
+
+  document.getElementById("prismStepBtn").addEventListener("click", function (e) {
+    e.stopPropagation();
+    mTargetY = Math.round(mRotY / 60) * 60 - 60;
+  });
+  document.getElementById("prismSpinBtn").addEventListener("click", function (e) {
+    e.stopPropagation();
+    mTargetY = mRotY + 360;
+  });
+
+  sculptureStage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button")) return;
+    mDragging = true;
+    mTargetY = null;
+    mStartX = e.clientX;
+    mStartY = e.clientY;
+    sculptureStage.setPointerCapture(e.pointerId);
+  });
+  sculptureStage.addEventListener("pointermove", function (e) {
+    if (!mDragging) return;
+    var dx = e.clientX - mStartX;
+    var dy = e.clientY - mStartY;
+    mRotY += dx * 0.55;
+    mRotX = Math.max(-26, Math.min(26, mRotX - dy * 0.35));
+    mStartX = e.clientX;
+    mStartY = e.clientY;
+  });
+  sculptureStage.addEventListener("pointerup", function () {
+    mDragging = false;
+  });
+
+  // ===== 2. SMOOTH SPRING-DRIVEN 3D PANORAMIC CYLINDER =====
+  var cards        = Array.prototype.slice.call(document.querySelectorAll(".pano-card"));
+  var wrap         = document.getElementById("panoWrap");
+  var capName      = document.getElementById("capName");
+  var capRole      = document.getElementById("capRole");
+  var autoGlideBtn = document.getElementById("autoGlideBtn");
+  var total        = cards.length;
+
+  var targetPos  = 0;
+  var currentPos = 0;
+  var lastNearest = -1;
+  var isDragging = false;
+  var isHoveringWrap = false;
+  var autoGlide = true;
+  var dragStartX = 0;
+  var dragStartPos = 0;
+  var movedDuringDrag = false;
+  var snapTimer = null;
+
+  function mod(n, m) {
+    return ((n % m) + m) % m;
+  }
+
+  function scheduleSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () {
+      if (!isDragging) {
+        targetPos = Math.round(targetPos);
+      }
+    }, 150);
+  }
+
+  autoGlideBtn.addEventListener("click", function () {
+    autoGlide = !autoGlide;
+    autoGlideBtn.classList.toggle("active", autoGlide);
+    autoGlideBtn.textContent = autoGlide ? "Auto-Glide: ON" : "Auto-Glide: OFF";
+    if (!autoGlide) targetPos = Math.round(currentPos);
+  });
+
+  wrap.addEventListener("mouseenter", function () { isHoveringWrap = true; });
+  wrap.addEventListener("mouseleave", function () { isHoveringWrap = false; });
+
+  function tick() {
+    if (autoGlide && !isDragging && !isHoveringWrap && !document.body.classList.contains("modal-open")) {
+      targetPos += 0.004;
+    }
+
+    currentPos += (targetPos - currentPos) * 0.14;
+    if (Math.abs(targetPos - currentPos) < 0.0005) {
+      currentPos = targetPos;
+    }
+
+    var spacing = window.innerWidth < 560 ? 250 : (window.innerWidth < 960 ? 310 : 410);
+
+    for (var i = 0; i < total; i++) {
+      var diff = (i - currentPos) % total;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+
+      var abs = Math.abs(diff);
+      var card = cards[i];
+
+      if (abs > 2.4) {
+        card.style.visibility = "hidden";
+        continue;
+      }
+      card.style.visibility = "visible";
+
+      var x = diff * spacing;
+      var z = -abs * 135;
+      var rotY = -diff * 18;
+      var scale = Math.max(0.82, 1.04 - abs * 0.11);
+      var opacity = Math.max(0, Math.min(1, 1 - Math.max(0, abs - 0.8) * 0.65));
+
+      card.style.transform =
+        "translate3d(" + x.toFixed(2) + "px, 0px, " + z.toFixed(2) + "px) rotateY(" + rotY.toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
+      card.style.opacity = opacity.toFixed(3);
+      card.style.zIndex = String(20 - Math.round(abs * 4));
+      card.style.filter = abs < 0.35 ? "brightness(1.05)" : "brightness(0.68)";
+    }
+
+    var nearest = mod(Math.round(currentPos), total);
+    if (nearest !== lastNearest) {
+      lastNearest = nearest;
+      var activeCard = cards[nearest];
+      capName.innerHTML = activeCard.getAttribute("data-name");
+      capRole.innerHTML = activeCard.getAttribute("data-role");
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function step(dir) {
+    clearTimeout(snapTimer);
+    targetPos = Math.round(targetPos) + dir;
+  }
+
+  document.getElementById("prevBtn").onclick = function () { step(-1); };
+  document.getElementById("nextBtn").onclick = function () { step(1); };
+
+  cards.forEach(function (card, idx) {
+    card.addEventListener("click", function () {
+      if (movedDuringDrag) return;
+      var diff = (idx - Math.round(targetPos)) % total;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      if (diff !== 0) {
+        clearTimeout(snapTimer);
+        targetPos = Math.round(targetPos) + diff;
+      } else {
+        var img = card.querySelector("img");
+        openSpatialLightbox(
+          img ? (img.currentSrc || img.src) : "",
+          card.querySelector(".pano-meta span").textContent,
+          card.querySelector(".pano-meta strong").textContent,
+          card.getAttribute("data-role")
+        );
+      }
+    });
+  });
+
+  wrap.addEventListener("wheel", function (e) {
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) < 4) return;
+    e.preventDefault();
+    targetPos += delta * 0.0028;
+    scheduleSnap();
+  }, { passive: false });
+
+  wrap.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    isDragging = true;
+    movedDuringDrag = false;
+    dragStartX = e.clientX;
+    dragStartPos = targetPos;
+    clearTimeout(snapTimer);
+    wrap.classList.add("dragging");
+    if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+  });
+
+  wrap.addEventListener("pointermove", function (e) {
+    if (!isDragging) return;
+    var dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 6) movedDuringDrag = true;
+    var sensitivity = window.innerWidth < 560 ? 220 : 340;
+    targetPos = dragStartPos - dx / sensitivity;
+  });
+
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    wrap.classList.remove("dragging");
+    if (wrap.releasePointerCapture && e && e.pointerId !== undefined) {
+      try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+    targetPos = Math.round(targetPos);
+  }
+
+  wrap.addEventListener("pointerup", endDrag);
+  wrap.addEventListener("pointercancel", endDrag);
+
+  requestAnimationFrame(tick);
+
+  // ===== 3. 3D CD / VINYL CRATE & POP-OUT DISC DECK =====
+  var archiveItems = [
+    { src: "fami1.jpg", cat: "family", label: "Family", title: "Hari Raya Together", desc: "Melaka &middot; Family celebration" },
+    { src: "fr2.jpg", cat: "campus", label: "Campus", title: "UiTM Fun Run", desc: "A place where dreams begin and memories are made" },
+    { src: "mon1.jpg", cat: "moments", label: "Moments", title: "Forever Daddy's Little Girl", desc: "No matter how old I get, I'll always be your little girl" },
+    { src: "fami2.jpg", cat: "family", label: "Family", title: "Exploring History", desc: "Discovering the past together, one story at a time." },
+    { src: "fr3.jpg", cat: "campus", label: "Campus", title: "Classmates & Friends", desc: "Making college life more beautiful with the right people" },
+    { src: "mon2.jpg", cat: "moments", label: "Moments", title: "Dean's List Award", desc: "Hard work, dedication, and a little dream come true" },
+    { src: "fami3.jpg", cat: "family", label: "Family", title: "Family Holiday", desc: "Making memories together" },
+    { src: "fr1.jpg", cat: "campus", label: "Campus", title: "Campus Event", desc: "UiTM student activities" },
+    { src: "mon3.jpg", cat: "moments", label: "Moments", title: "Until We Meet Again", desc: "Whenever I look back at these pictures, I will always remember the happiness we shared." }
+  ];
+
+  var tracklistEl  = document.getElementById("crateTracklist");
+  var cdRackEl     = document.getElementById("cdRack");
+  var cdStageEl    = document.getElementById("cdCrateStage");
+  var hudImg       = document.getElementById("hudImg");
+  var hudTitle     = document.getElementById("hudTitle");
+  var hudDesc      = document.getElementById("hudDesc");
+  var cdPlayBtn    = document.getElementById("cdPlayBtn");
+  var cdPrevBtn    = document.getElementById("cdPrevBtn");
+  var cdNextBtn    = document.getElementById("cdNextBtn");
+  var cdInspectBtn = document.getElementById("cdInspectBtn");
+
+  var currentFilter = "all";
+  var activeDiscIdx = 0;
+  var isCdPlaying   = true;
+  var cdAutoTimer   = null;
+
+  var tabEls  = [];
+  var unitEls = [];
+
+  archiveItems.forEach(function (item, idx) {
+    var tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "track-tab";
+    tab.innerHTML =
+      "<strong>" + item.title + "</strong>" +
+      "<small>" + item.label + "</small>" +
+      '<span class="t-play">&#9654; Disc 0' + (idx + 1) + "</span>";
+    tab.addEventListener("click", function () {
+      activeDiscIdx = idx;
+      renderCrate();
+    });
+    tracklistEl.appendChild(tab);
+    tabEls.push(tab);
+
+    var unit = document.createElement("div");
+    unit.className = "cd-unit";
+    unit.innerHTML =
+      '<div class="cd-disc">' +
+        '<div class="cd-disc-spin">' +
+          '<img src="' + item.src + '" alt="' + item.title + ' Disc">' +
+        '</div>' +
+      '</div>' +
+      '<div class="cd-sleeve">' +
+        '<img src="' + item.src + '" alt="' + item.title + '">' +
+        '<div class="cd-sleeve-info">' +
+          '<span>' + item.label + '</span>' +
+          '<h3>' + item.title + '</h3>' +
+        '</div>' +
+      '</div>';
+
+    unit.addEventListener("click", function () {
+      if (activeDiscIdx !== idx) {
+        activeDiscIdx = idx;
+        renderCrate();
+      } else {
+        openSpatialLightbox(item.src, item.label, item.title, item.desc);
+      }
+    });
+
+    cdRackEl.appendChild(unit);
+    unitEls.push(unit);
+  });
+
+  function getVisibleIndices() {
+    var list = [];
+    archiveItems.forEach(function (item, i) {
+      if (currentFilter === "all" || item.cat === currentFilter) {
+        list.push(i);
+      }
+    });
+    return list;
+  }
+
+  function renderCrate() {
+    var visible = getVisibleIndices();
+    if (visible.indexOf(activeDiscIdx) === -1 && visible.length > 0) {
+      activeDiscIdx = visible[0];
+    }
+
+    var activePosInVisible = visible.indexOf(activeDiscIdx);
+    var isMobile = window.innerWidth < 640;
+    var stepX = isMobile ? 64 : 108;
+
+    archiveItems.forEach(function (item, idx) {
+      var isHidden = visible.indexOf(idx) === -1;
+      tabEls[idx].classList.toggle("hide", isHidden);
+      unitEls[idx].classList.toggle("hide", isHidden);
+
+      if (isHidden) return;
+
+      var pos = visible.indexOf(idx);
+      var diff = pos - activePosInVisible;
+      var absDiff = Math.abs(diff);
+      var isCurrent = (idx === activeDiscIdx);
+
+      tabEls[idx].classList.toggle("active", isCurrent);
+      unitEls[idx].classList.toggle("active", isCurrent);
+      unitEls[idx].classList.toggle("playing", isCurrent && isCdPlaying);
+
+      var shiftX = diff * stepX + (diff > 0 ? (isMobile ? 48 : 88) : 0);
+      var shiftZ = -absDiff * 70;
+      var rotY   = isCurrent ? -10 : (diff < 0 ? 44 : -44);
+      var scale  = isCurrent ? 1.04 : Math.max(0.76, 0.94 - absDiff * 0.05);
+
+      unitEls[idx].style.zIndex = String(40 - absDiff);
+      unitEls[idx].style.opacity = absDiff > 4 ? "0" : String(Math.max(0.45, 1 - absDiff * 0.14));
+      unitEls[idx].style.filter = isCurrent ? "brightness(1.06)" : "brightness(" + Math.max(0.55, 0.85 - absDiff * 0.08).toFixed(2) + ")";
+      unitEls[idx].style.transform =
+        "translate3d(" + shiftX + "px, 0px, " + shiftZ + "px) rotateY(" + rotY + "deg) scale(" + scale.toFixed(3) + ")";
+    });
+
+    var currentItem = archiveItems[activeDiscIdx];
+    if (currentItem) {
+      hudImg.src = currentItem.src;
+      hudTitle.textContent = currentItem.title;
+      hudDesc.innerHTML = currentItem.desc;
+    }
+  }
+
+  function stepCrate(dir) {
+    var visible = getVisibleIndices();
+    if (!visible.length) return;
+    var curPos = visible.indexOf(activeDiscIdx);
+    var nextPos = (curPos + dir + visible.length) % visible.length;
+    activeDiscIdx = visible[nextPos];
+    renderCrate();
+  }
+
+  function startCdAuto() {
+    clearInterval(cdAutoTimer);
+    if (!isCdPlaying) return;
+    cdAutoTimer = setInterval(function () {
+      if (!document.body.classList.contains("modal-open")) {
+        stepCrate(1);
+      }
+    }, 3400);
+  }
+
+  cdPlayBtn.addEventListener("click", function () {
+    isCdPlaying = !isCdPlaying;
+    cdPlayBtn.innerHTML = isCdPlaying ? "&#10074;&#10074;" : "&#9654;";
+    renderCrate();
+    startCdAuto();
+  });
+  cdPrevBtn.addEventListener("click", function () { stepCrate(-1); startCdAuto(); });
+  cdNextBtn.addEventListener("click", function () { stepCrate(1); startCdAuto(); });
+  cdInspectBtn.addEventListener("click", function () {
+    var item = archiveItems[activeDiscIdx];
+    if (item) openSpatialLightbox(item.src, item.label, item.title, item.desc);
+  });
+
+  var crateDragX = 0, crateDragging = false;
+  cdStageEl.addEventListener("pointerdown", function (e) {
+    crateDragging = true;
+    crateDragX = e.clientX;
+  });
+  window.addEventListener("pointerup", function (e) {
+    if (!crateDragging) return;
+    crateDragging = false;
+    var dx = e.clientX - crateDragX;
+    if (dx < -40) { stepCrate(1); startCdAuto(); }
+    else if (dx > 40) { stepCrate(-1); startCdAuto(); }
+  });
+
+  var fbtns = document.querySelectorAll(".fbtn[data-filter]");
+  fbtns.forEach(function (btn) {
+    btn.onclick = function () {
+      fbtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentFilter = btn.getAttribute("data-filter");
+      renderCrate();
+    };
+  });
+
+  window.addEventListener("resize", renderCrate);
+  renderCrate();
+  startCdAuto();
+
+  // ===== 4. DUAL-SIDED 3D SPATIAL LIGHTBOX MODAL =====
+  var lightbox    = document.getElementById("lightbox");
+  var lbStage     = document.getElementById("lbStage");
+  var lbFrame     = document.getElementById("lbFrame");
+  var lbImg       = document.getElementById("lbImg");
+  var lbCat       = document.getElementById("lbCat");
+  var lbTitle     = document.getElementById("lbTitle");
+  var lbBackTitle = document.getElementById("lbBackTitle");
+  var lbBackDesc  = document.getElementById("lbBackDesc");
+
+  var lbRotX = 0, lbRotY = 0, lbZoom = 1;
+  var lbDragging = false, lbStartX = 0, lbStartY = 0;
+
+  function applyLbTransform(smooth) {
+    lbFrame.style.transition = smooth ? "transform .65s cubic-bezier(.22,1,.36,1)" : "none";
+    lbFrame.style.transform =
+      "scale(" + lbZoom.toFixed(2) + ") rotateX(" + lbRotX.toFixed(1) + "deg) rotateY(" + lbRotY.toFixed(1) + "deg)";
+  }
+
+  function openSpatialLightbox(src, cat, title, desc) {
+    lbImg.src = src;
+    lbImg.alt = title;
+    lbCat.textContent = cat + " \u00B7 3D Spatial Inspector";
+    lbTitle.textContent = title;
+    lbBackTitle.textContent = title;
+    lbBackDesc.innerHTML = desc;
+
+    lbRotX = 0;
+    lbRotY = 0;
+    lbZoom = 1;
+    applyLbTransform(false);
+
+    document.body.classList.add("modal-open");
+    lightbox.classList.add("open");
+  }
+
+  function closeSpatialLightbox() {
+    lightbox.classList.remove("open");
+    document.body.classList.remove("modal-open");
+  }
+
+  lbStage.addEventListener("pointerdown", function (e) {
+    lbDragging = true;
+    lbStartX = e.clientX;
+    lbStartY = e.clientY;
+    lbStage.setPointerCapture(e.pointerId);
+  });
+  lbStage.addEventListener("pointermove", function (e) {
+    if (!lbDragging) return;
+    var dx = e.clientX - lbStartX;
+    var dy = e.clientY - lbStartY;
+    lbRotY += dx * 0.55;
+    lbRotX = Math.max(-42, Math.min(42, lbRotX - dy * 0.45));
+    lbStartX = e.clientX;
+    lbStartY = e.clientY;
+    applyLbTransform(false);
+  });
+  lbStage.addEventListener("pointerup", function () {
+    lbDragging = false;
+  });
+
+  lbStage.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    lbZoom += e.deltaY < 0 ? 0.14 : -0.14;
+    lbZoom = Math.max(0.7, Math.min(2.3, lbZoom));
+    applyLbTransform(true);
+  }, { passive: false });
+
+  document.getElementById("lbZoomIn").onclick = function () {
+    lbZoom = Math.min(2.3, lbZoom + 0.25);
+    applyLbTransform(true);
+  };
+  document.getElementById("lbZoomOut").onclick = function () {
+    lbZoom = Math.max(0.7, lbZoom - 0.25);
+    applyLbTransform(true);
+  };
+  document.getElementById("lbFlip").onclick = function () {
+    lbRotY += 180;
+    applyLbTransform(true);
+  };
+  document.getElementById("lbSpin").onclick = function () {
+    lbRotY += 360;
+    applyLbTransform(true);
+  };
+  document.getElementById("lbReset").onclick = function () {
+    lbRotX = 0;
+    lbRotY = 0;
+    lbZoom = 1;
+    applyLbTransform(true);
+  };
+
+  document.getElementById("lbClose").onclick = closeSpatialLightbox;
+  lightbox.onclick = function (e) {
+    if (e.target === lightbox) closeSpatialLightbox();
+  };
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) {
+      closeSpatialLightbox();
+    }
+    if (!lightbox.classList.contains("open")) {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    }
+  });
+})();
+</script>
+</body>
+</html>
