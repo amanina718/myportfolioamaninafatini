@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amanina Fatini">
+<meta name="description" content="Contact & Biolink Hub of Amanina Fatini, UiTM IMD318 project">
+<title>Contact | Amanina Fatini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- MULTI-LAYERED ANIMATED 3D BACKGROUND -->
+<canvas id="bgMotionCanvas" aria-hidden="true"></canvas>
+<div class="bg-perspective-floor" aria-hidden="true"></div>
+<div class="bg-geo-layer" aria-hidden="true">
+  <div class="bg-halo h1"></div>
+  <div class="bg-halo h2"></div>
+  <div class="bg-diamond d1"></div>
+  <div class="bg-diamond d2"></div>
+</div>
+<div class="ambient-orb orb-1" aria-hidden="true"></div>
+<div class="ambient-orb orb-2" aria-hidden="true"></div>
+<div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+<div class="app" id="top">
+
+  <!-- TOP EDITORIAL NAVIGATION BAR -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">AF.</span>
+        <span class="brand-text">
+          <strong>AMANINA FATINI</strong>
+          <small>Personal Folio &middot; 2026</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav" href="index.html"><span class="num">01</span>Home</a>
+        <a class="nav" href="biodata.html"><span class="num">02</span>Bio</a>
+        <a class="nav" href="experience.html"><span class="num">03</span>Exp</a>
+        <a class="nav" href="education.html"><span class="num">04</span>Edu</a>
+        <a class="nav" href="family.html"><span class="num">05</span>Family</a>
+        <a class="nav" href="gallery.html"><span class="num">06</span>Gallery</a>
+        <a class="nav on" href="contact.html" aria-current="page"><span class="num">07</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- EXCLUSIVE 3D SMARTPHONE BIOLINK SHOWCASE -->
+    <section class="phone-showcase-wrap" aria-label="Amanina Fatini Digital Contact Card">
+      <div class="phone-chassis" id="phoneChassis">
+        <div class="phone-glare" aria-hidden="true"></div>
+
+        <!-- Smartphone Hardware Dynamic Island -->
+        <div class="phone-notch" aria-hidden="true">
+          <span class="notch-speaker"></span>
+          <span class="notch-lens"></span>
+        </div>
+
+        <!-- Smartphone Screen -->
+        <div class="phone-screen">
+          <div class="bio-ribbon-bg" aria-hidden="true"></div>
+
+          <!-- 3D Morphing Glass Portrait (am2.jpg) + Floating Vertical Social Rail -->
+          <div class="bio-hero-row">
+            <div class="morph-portrait-wrap" id="morphWrap">
+              <span class="glass-bead b1" aria-hidden="true"></span>
+              <span class="glass-bead b2" aria-hidden="true"></span>
+              <span class="glass-bead b3" aria-hidden="true"></span>
+              <span class="glass-bead b4" aria-hidden="true"></span>
+
+              <div class="morph-shell">
+                <div class="morph-inner">
+                  <img src="am2.jpg" alt="Amanina Fatini" onerror="this.onerror=null;this.src='amanina1.jpg'">
+                </div>
+              </div>
+
+              <div class="floating-role-pill">
+                <span>Information<br>Science Student</span>
+                <i aria-hidden="true">&#10023;</i>
+              </div>
+            </div>
+
+            <!-- Floating Vertical Social Rail (Right Side) -->
+            <aside class="social-rail" aria-label="Social Media Links">
+              <a href="https://www.instagram.com/nnniinaa._?avpt=cjY1bnV1bXc4MThz&utm_source=qr" target="_blank" rel="noopener noreferrer" class="rail-icon hot" title="Instagram (@nnniinaa._)" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@usertulipsss" target="_blank" rel="noopener noreferrer" class="rail-icon" title="TikTok (@usertulipsss)" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4 5 4"/></svg>
+              </a>
+              <a href="https://open.spotify.com/user/21ap7oya7ipyqrqt6jykuszyi?si=zuXZZGekToWqEh8STowtyg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="rail-icon" title="Spotify Profile" aria-label="Spotify">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c2.8-.8 6.2-.5 8.5.8M8.5 13.5c2.2-.6 4.8-.4 6.8.6M9 16.3c1.7-.4 3.6-.3 5 .4"/></svg>
+              </a>
+              <a href="mailto:2024439162@student.uitm.edu.my" class="rail-icon" title="Official Student Email" aria-label="Email Amanina">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+              </a>
+              <div class="rail-divider"></div>
+              <button type="button" class="rail-icon" id="copyIdBtn" title="Copy Student ID: 2024439162" aria-label="Copy Student ID">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </aside>
+          </div>
+
+          <!-- Profile Title & Description -->
+          <div class="bio-identity">
+            <h1 class="bio-name">Amanina Fatini <span class="verified-tick" title="UiTM Verified Student">&#10003;</span></h1>
+            <p class="bio-tags">Information Science &bull; Web Design &bull; UiTM Segamat</p>
+            <p class="bio-desc">Connect with me across my official social channels or drop a direct message for academic and creative inquiries.</p>
+          </div>
+
+          <!-- Bento Grid: Featured Instagram Card + 3 Official Platform Cards -->
+          <div class="bento-grid">
+            <a href="https://www.instagram.com/nnniinaa._?avpt=cjY1bnV1bXc4MThz&utm_source=qr" target="_blank" rel="noopener noreferrer" class="bento-featured" data-tilt>
+              <div class="feat-bg-pattern" aria-hidden="true"></div>
+              <span class="feat-badge">&#10022; Featured Social</span>
+              <div class="feat-logo-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div class="feat-content">
+                <h3>Instagram<br>@nnniinaa._</h3>
+                <p>Daily aesthetic highlights &amp; updates</p>
+              </div>
+              <span class="feat-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <div class="bento-stack">
+              <a href="https://www.tiktok.com/@usertulipsss" target="_blank" rel="noopener noreferrer" class="bento-item" data-tilt>
+                <div class="bi-icon">
+                  <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4 5 4"/></svg>
+                </div>
+                <div class="bi-text">
+                  <b>TikTok</b>
+                  <small>@usertulipsss &middot; Short reels &amp; clips</small>
+                </div>
+                <span class="bi-chevron">&rsaquo;</span>
+              </a>
+
+              <a href="https://open.spotify.com/user/21ap7oya7ipyqrqt6jykuszyi?si=zuXZZGekToWqEh8STowtyg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="bento-item" data-tilt>
+                <div class="bi-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c2.8-.8 6.2-.5 8.5.8M8.5 13.5c2.2-.6 4.8-.4 6.8.6M9 16.3c1.7-.4 3.6-.3 5 .4"/></svg>
+                </div>
+                <div class="bi-text">
+                  <b>Spotify</b>
+                  <small>Curated study &amp; chill playlists</small>
+                </div>
+                <span class="bi-chevron">&rsaquo;</span>
+              </a>
+
+              <button type="button" class="bento-item" id="copyEmailCardBtn" data-tilt>
+                <div class="bi-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+                </div>
+                <div class="bi-text">
+                  <b>Student Email</b>
+                  <small>2024439162@student.uitm.edu.my</small>
+                </div>
+                <span class="bi-chevron">&rsaquo;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Now Playing Spotify Audio Waveform Strip -->
+          <div class="wave-banner">
+            <a href="https://open.spotify.com/user/21ap7oya7ipyqrqt6jykuszyi?si=zuXZZGekToWqEh8STowtyg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="wave-left">
+              <div class="wave-spotify-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c2.8-.8 6.2-.5 8.5.8M8.5 13.5c2.2-.6 4.8-.4 6.8.6M9 16.3c1.7-.4 3.6-.3 5 .4"/></svg>
+              </div>
+              <div class="wave-meta">
+                <small>Now Playing &middot; Spotify</small>
+                <b>Amanina's Study Mix</b>
+                <span>Open Spotify Profile</span>
+              </div>
+            </a>
+
+            <div class="audio-bars" id="audioBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+
+            <button type="button" class="wave-play-btn" id="toggleWaveBtn" title="Toggle Waveform" aria-label="Toggle waveform">&rsaquo;</button>
+          </div>
+
+          <!-- Direct Message Bar -->
+          <div class="newsletter-bar">
+            <div class="nl-left">
+              <div class="nl-icon">&#9993;</div>
+              <div>
+                <b>Send Me a Message</b>
+                <small>Direct inbox for IMD318 &amp; inquiries</small>
+              </div>
+            </div>
+            <button type="button" class="nl-btn" id="openMsgModalBtn">Message &rarr;</button>
+          </div>
+
+          <!-- Smartphone Home Indicator Bar -->
+          <div class="phone-home-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EDITORIAL FOOTER -->
+  <footer class="reveal-3d">
+    <div>
+      &copy; 2026 <b>AMANINA FATINI</b> (2024439162) &middot; Created for
+      <abbr title="Introduction to Web Content Management &amp; Design">IMD318</abbr>, UiTM.
+    </div>
+    <div>
+      Created: 1 October 2026 &middot; Last updated: 1 December 2026 &middot;
+      <a href="mailto:2024439162@student.uitm.edu.my">2024439162@student.uitm.edu.my</a> &middot; <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- FLOATING BACK-TO-TOP BUTTON & TOAST -->
+<button id="up" aria-label="Back to top" title="Back to top">&uarr;</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- DIRECT MESSAGE MODAL -->
+<div class="contact-modal" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+  <div class="contact-sheet">
+    <div class="cs-head">
+      <div>
+        <small>Direct Inbox &middot; UiTM Segamat</small>
+        <h3 id="msgModalTitle">Message Amanina Fatini</h3>
+      </div>
+      <button type="button" class="cs-close" id="closeMsgModalBtn">Close &times;</button>
+    </div>
+
+    <form class="cs-form" id="contactForm">
+      <div class="cs-field">
+        <label for="senderName">Your Name</label>
+        <input type="text" id="senderName" placeholder="Enter your name" required>
+      </div>
+      <div class="cs-field">
+        <label for="senderEmail">Your Email</label>
+        <input type="email" id="senderEmail" placeholder="name@example.com" required>
+      </div>
+      <div class="cs-field">
+        <label for="senderMsg">Message</label>
+        <textarea id="senderMsg" rows="4" placeholder="Write your message here..." required></textarea>
+      </div>
+      <button type="submit" class="cs-submit">Send Message &rarr;</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// 1. LIVE ANIMATED 3D BACKGROUND
+(function () {
+  var canvas = document.getElementById("bgMotionCanvas");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+  var waveTime = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  for (var p = 0; p < 64; p++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.42 - 0.12,
+      pulse: Math.random() * Math.PI * 2,
+      baseA: Math.random() * 0.55 + 0.2
+    });
+  }
+
+  function renderBg() {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    waveTime += 0.012;
+
+    for (var line = 0; line < 4; line++) {
+      ctx.beginPath();
+      var baseY = h * (0.22 + line * 0.19);
+      for (var x = 0; x <= w; x += 28) {
+        var y =
+          baseY +
+          Math.sin(x * 0.0028 + waveTime + line * 1.3) * 42 +
+          Math.cos(x * 0.005 - waveTime * 0.8) * 18;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(223, 204, 176, " + (0.08 - line * 0.012) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.pulse += 0.03;
+
+      if (pt.y < -12) pt.y = h + 12;
+      if (pt.x < -12) pt.x = w + 12;
+      if (pt.x > w + 12) pt.x = -12;
+
+      var alpha = pt.baseA + Math.sin(pt.pulse) * 0.22;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 237, 224, " + Math.max(0.08, alpha).toFixed(2) + ")";
+      ctx.fill();
+
+      var dxM = pt.x - mouse.x;
+      var dyM = pt.y - mouse.y;
+      var distM = Math.sqrt(dxM * dxM + dyM * dyM);
+      if (distM < 165) {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "rgba(245, 237, 224, " + ((1 - distM / 165) * 0.24).toFixed(2) + ")";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var pt2 = particles[j];
+        var dx = pt.x - pt2.x;
+        var dy = pt.y - pt2.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 115) {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt2.x, pt2.y);
+          ctx.strokeStyle = "rgba(223, 204, 176, " + ((1 - dist / 115) * 0.15).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderBg);
+  }
+  requestAnimationFrame(renderBg);
+})();
+
+// 2. 3D SCROLL REVEAL & INTERACTIVE SMARTPHONE TILT
+(function () {
+  var reveals = document.querySelectorAll(".reveal-3d");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  var phoneChassis = document.getElementById("phoneChassis");
+  phoneChassis.addEventListener("mousemove", function (e) {
+    var rect = phoneChassis.getBoundingClientRect();
+    var rx = (0.5 - (e.clientY - rect.top) / rect.height) * 5;
+    var ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+    phoneChassis.style.transform = "perspective(1400px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+  });
+  phoneChassis.addEventListener("mouseleave", function () {
+    phoneChassis.style.transform = "";
+  });
+
+  document.querySelectorAll("[data-tilt]").forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      var rect = card.getBoundingClientRect();
+      var rx = (0.5 - (e.clientY - rect.top) / rect.height) * 8;
+      var ry = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+      card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-3px)";
+    });
+    card.addEventListener("mouseleave", function () {
+      card.style.transform = "";
+    });
+  });
+})();
+
+// 3. INTERACTIVE BUTTONS, CLIPBOARD, WAVEFORM & MESSAGE MODAL
+(function () {
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 3000);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(label + " copied: " + text);
+      });
+    } else {
+      showToast(label + ": " + text);
+    }
+  }
+
+  document.getElementById("copyEmailCardBtn").addEventListener("click", function () {
+    copyText("2024439162@student.uitm.edu.my", "Student Email");
+  });
+  document.getElementById("copyIdBtn").addEventListener("click", function () {
+    copyText("2024439162", "UiTM Student ID");
+  });
+
+  var audioBars = document.getElementById("audioBars");
+  var toggleWaveBtn = document.getElementById("toggleWaveBtn");
+  var playing = true;
+  toggleWaveBtn.addEventListener("click", function () {
+    playing = !playing;
+    audioBars.classList.toggle("paused", !playing);
+    showToast(playing ? "Audio wave active" : "Audio wave paused");
+  });
+
+  var msgModal = document.getElementById("msgModal");
+  function openMsgModal() { msgModal.classList.add("open"); }
+  function closeMsgModal() { msgModal.classList.remove("open"); }
+
+  document.getElementById("openMsgModalBtn").addEventListener("click", openMsgModal);
+  document.getElementById("closeMsgModalBtn").addEventListener("click", closeMsgModal);
+  msgModal.addEventListener("click", function (e) {
+    if (e.target === msgModal) closeMsgModal();
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("senderName").value.trim();
+    closeMsgModal();
+    this.reset();
+    showToast("Thank you, " + name + "! Message sent.");
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMsgModal();
+  });
+
+  var upBtn = document.getElementById("up");
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 280) upBtn.classList.add("visible");
+    else upBtn.classList.remove("visible");
+  });
+  upBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
